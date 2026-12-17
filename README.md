@@ -10,6 +10,8 @@ theorem schur_six_538 :
 
 To cite this work, use the DOI [10.5281/zenodo.23937655](https://doi.org/10.5281/zenodo.23937655) or `CITATION.cff`.
 
+For ongoing classical Schur research, including 545-colouring data and Lean extension criteria, see [Schur Numbers Research](https://github.com/mysticflounder/schur-numbers-research).
+
 ## Files
 
 | File | Content |
