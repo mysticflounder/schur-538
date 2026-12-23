@@ -36,6 +36,10 @@ The numeral `word538` in the Lean file has the same digits as `schur6-538.word`.
 
 To check the partitions of the bounds for S(8), S(11) and S(13), run `python3 check_recursive_bounds.py` in the repository root. It needs no packages.
 
+## An upper bound in Lean
+
+The folder [`lean-upper-bound/`](lean-upper-bound/README.md) has a Lean 4 proof of S(6) ≤ 1836, from R₄(3) ≤ 62. Both bounds are known. It is a separate Lake package with its own toolchain, and it uses Mathlib. It also contains a proof that the palindromic Schur number is at most the modular one, for every number of colours.
+
 ## License
 
-[CC BY 4.0](LICENSE).
+[CC BY 4.0](LICENSE), except for `lean-upper-bound/`, which has the [Apache License 2.0](lean-upper-bound/LICENSE).

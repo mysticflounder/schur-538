@@ -1,0 +1,21 @@
+name = "SchurUpperBound"
+defaultTargets = ["ClassicalSchur", "UpperBound"]
+
+# Without this, Lake prints a note for every import of Mathlib.
+allowNonModules = true
+
+# At most 16 GB for each Lean process.
+weakLeanArgs = ["-M", "16384"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "ClassicalSchur"
+globs = ["ClassicalSchur.+"]
+
+# The statements, and the check of the axioms of every theorem in the package.
+[[lean_lib]]
+name = "UpperBound"
