@@ -176,7 +176,8 @@ def definitions():
     def cell(ax, x, y, a, h=.8, pale=False, edge=None):
         ax.add_patch(Rectangle((x - .44, y), .88, h, fc=HUES[a - 1], ec="none", alpha=.35 if pale else 1))
         if edge:
-            ax.add_patch(Rectangle((x - .44, y), .88, h, fill=False, ec=INK, lw=1.5, zorder=4))
+            ax.add_patch(Rectangle((x - .44, y), .88, h, fill=False, ec=INK, zorder=4, lw=1.1 if edge == "wraps" else 1.8,
+                                   ls=(0, (2.5, 1.8)) if edge == "wraps" else "-"))
         ax.text(x, y + h / 2, a, ha="center", va="center", fontsize=9, zorder=5,
                 color=PAPER if a == 1 and not pale else INK)
 
@@ -207,7 +208,7 @@ def definitions():
             ax.plot([m, m], [.62, 2.35], color=SOFT, lw=.8, ls=(0, (4, 3)))
             ax.text(m, .42, "10", ha="center", va="center", fontsize=8, color=SOFT)
             continue
-        cell(ax, i, 1.0, c[i % m], pale=i > m, edge=i in (5, 6, 9, 15))
+        cell(ax, i, 1.0, c[i % m], pale=i > m, edge="wraps" if i in (5, 6, 9, 15) else None)
         ax.text(i, .74, i, ha="center", va="center", fontsize=8, color=INK if i in (5, 6, 9, 15) else SOFT)
     ax.add_patch(FancyArrowPatch((6, 1.86), (15, 1.86), connectionstyle="arc3,rad=-.2", arrowstyle="-|>",
                                  mutation_scale=9, lw=1.2, color=INK, shrinkA=1, shrinkB=1))
@@ -230,7 +231,7 @@ def definitions():
     for i in range(1, m):
         r = u * i % m
         key = r in (5, 6, 9)
-        cell(ax, i, top, c[i], edge=i in (5, 6, 9))
+        cell(ax, i, top, c[i], edge="wraps" if i in (5, 6, 9) else None)
         cell(ax, i, low, d[i], edge=key)
         ax.text(i, top + 1.05, i, ha="center", va="center", fontsize=8, color=INK if i in (5, 6, 9) else SOFT)
         for y, value in ((low - .28, i), (low - .70, u * i), (low - 1.12, r)):
@@ -241,7 +242,7 @@ def definitions():
     ax.text(9.75, top + .4, "6 + 9 passes 10:\nc is proper", ha="left", va="center", fontsize=8)
     ax.text(9.75, low + .4, "2 + 3 = 5:\nnot proper", ha="left", va="center", fontsize=8)
 
-    # (e): the dilates by all four units; the outlined positions carry the modular sum of c
+    # (e): the dilates by all four units; only a true sum in one colour is outlined
     title(6.12, "e", "All dilates of c: two of the four are proper")
     for k, (v, verdict) in enumerate(((1, "proper"), (3, "2 + 3 = 5"), (7, "proper"), (9, "1 + 4 = 5"))):
         w = dilate(c, v, m)
@@ -250,7 +251,7 @@ def definitions():
         ax = axes(.5 * (k % 2), 6.66 + .5 * (k // 2), .5, -1.9, 12.6)
         ax.text(.25, .8, f"u = {v}", ha="right", va="center", fontsize=8.5)
         for i in range(1, m):
-            cell(ax, i, .4, w[i], edge=i in {x * inverse % m for x in (5, 6, 9)})
+            cell(ax, i, .4, w[i], edge=verdict != "proper" and i in {x * inverse % m for x in (5, 6, 9)})
             ax.text(i, .1, i, ha="center", va="center", fontsize=7, color=SOFT)
         ax.text(9.75, .8, verdict, ha="left", va="center", fontsize=8.5)
     save(fig, "definitions")
