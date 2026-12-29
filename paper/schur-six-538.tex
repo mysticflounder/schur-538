@@ -238,11 +238,12 @@ which modular sums are true sums of integers.
 \begin{figure}[p]
 \centering
 \includegraphics{definitions}
-\caption{The terms of \hyperref[def:rules]{Definition~\ref*{def:rules}} for $M=10$ and the proper word $c=122133223$. A square shows the colour, and the small number is the position. A solid box marks a true sum in one colour, which makes a word improper; a dashed box marks a modular sum that is not a true sum.
+\caption{The terms of \hyperref[def:rules]{Definition~\ref*{def:rules}} for $M=10$ and the proper word $c=122133223$. A coloured square shows the colour, and the small number is the position. A solid box marks a true sum in one colour, which makes a word improper; a dashed box marks a modular sum that is not a true sum.
 (a) An arc joins $x$ and $10-x$: solid when the pair is matched, dashed when it is split. Position 5 is its own partner. (b) A mirror about 10.
-(c) Positions 5, 6 and 9 all have colour 3. As integers, $6+9=15$ lies beyond the last position, 9, so this sum does not make $c$ improper. Modulo 10, however, 15 is the same residue as 5, so $\{6,9\}$ is a modular sum. The pale squares repeat the word to show this: position 15 is position 5 again.
-(d) The dilate $D_3c$ moves the positions 6, 9 and 5 to 2, 3 and 5. The modular sum is now the true sum $2+3=5$, so $D_3c$ is not proper.
-(e) The dilates by all four units modulo 10. Those by 1 and 7 are proper, and those by 3 and 9 contain a true sum. In \hyperref[tab:records]{Table~\ref*{tab:records}}, $c$ would have 2 split pairs, 1 modular sum and ``2 of 4'' proper dilates.}
+(c) Positions 5, 6 and 9 all have colour 3. The number $6+9=15$ lies beyond the last position, so this sum does not make $c$ improper. But 15 is the residue 5 modulo 10, so $\{6,9\}$ is a modular sum. The pale squares repeat the word: position 15 is position 5 again.
+(d) The number 3 is a unit: the remainders of $3i$ reach every position once. The number 2 is not: those of $2i$ reach 0 and then repeat.
+(e) The dilate $D_3c$ moves the positions 6, 9 and 5 to 2, 3 and 5. The modular sum is now the true sum $2+3=5$, so $D_3c$ is not proper.
+(f) The dilates by 1 and 7 are proper, and those by 3 and 9 contain a true sum. In \hyperref[tab:records]{Table~\ref*{tab:records}}, $c$ would have 2 split pairs, 1 modular sum and ``2 of 4'' proper dilates.}
 \label{fig:definitions}
 \end{figure}
 
@@ -266,7 +267,7 @@ A mirror is fixed by about half of its letters, so reflection halves the number 
 Fredricksen and Sweet searched among such symmetric partitions, and they noted that multiplication by a unit
 gives another one \cite[p.~2]{FS00}. The word of length 537 is a mirror about 538.
 
-\subsection{A centre divisible by 3 forces one split}
+\subsection{A centre divisible by 3 forces a split pair}
 
 \begin{lemma}\label{lem:three}
 If $c$ is proper on $[n]$ and $2m\le n$, then $c(m)\ne c(2m)$. So if $M=3m$, a proper colouring

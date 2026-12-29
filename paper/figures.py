@@ -189,7 +189,7 @@ def definitions():
     # (a) and (b): the pairs {x, 10 - x} as arcs
     for left, word, letter, text in ((.0, c, "a", "Split and matched pairs"), (.51, mirror, "b", "A mirror: every pair is matched")):
         title(.12, letter, text, left + .012)
-        ax = axes(left, 1.60, .49, -.05, 10.05)
+        ax = axes(left, 1.42, .49, -.05, 10.05)
         for i in range(1, m):
             cell(ax, i, .95, word[i])
             ax.text(i, .72, i, ha="center", va="center", fontsize=8, color=SOFT)
@@ -201,8 +201,8 @@ def definitions():
                 else "the word of (a) with 6 and 9 recoloured", ha="center", va="center", fontsize=8)
 
     # (c): the residues written twice; the sum of 6 and 9 passes 10
-    title(1.92, "c", "A modular sum: 6 + 9 = 15 is past the end of the word, but modulo 10 it is 5")
-    ax = axes(0, 3.30, 1, -.35, 20.35)
+    title(1.64, "c", "A modular sum: 6 + 9 = 15 is past the end of the word, but modulo 10 it is 5")
+    ax = axes(0, 2.85, 1, -.35, 20.35)
     for i in range(1, 2 * m):
         if i == m:
             ax.plot([m, m], [.62, 2.35], color=SOFT, lw=.8, ls=(0, (4, 3)))
@@ -220,10 +220,27 @@ def definitions():
     ax.text(4.95, 2.45, "the word: positions 1 to 9", ha="center", va="center", fontsize=8)
     ax.text(16.4, 2.45, "the word repeated, shifted by 10", ha="center", va="center", fontsize=8)
 
-    # (d): the dilate by 3
-    title(3.66, "d", "A dilate, u = 3: position i of the new word takes the colour at the remainder of 3i")
-    ax = axes(0, 6.17, 1, -3.1, 11.75)
-    top, low = 4.05, 1.75
+    # (d): multiples of a unit reach every position once; multiples of 2 do not
+    title(3.13, "d", "Units modulo 10: 1, 3, 7 and 9, the numbers without a common factor with 10")
+    assert [v for v in range(1, m) if gcd(v, m) == 1] == [1, 3, 7, 9]
+    for k, (v, verdict) in enumerate(((3, "each once"), (2, "repeats"))):
+        multiples = [v * i % m for i in range(1, m)]
+        assert (sorted(multiples) == list(range(1, m))) == (verdict == "each once")
+        ax = axes(.5 * k, 3.68, .5, -1.9, 12.6)
+        ax.text(.25, .8, f"{v}i mod 10", ha="right", va="center", fontsize=8.5)
+        ax.text(.25, .1, "i", ha="right", va="center", fontsize=7, color=SOFT)
+        for i, r in enumerate(multiples, 1):
+            fresh = r and r not in multiples[:i - 1]
+            ax.add_patch(Rectangle((i - .44, .4), .88, .8, fc=FAINT if fresh else PAPER, ec="none" if fresh else SOFT,
+                                   lw=.6, ls="-" if fresh else (0, (2, 2))))
+            ax.text(i, .8, r, ha="center", va="center", fontsize=9, color=INK if fresh else SOFT)
+            ax.text(i, .1, i, ha="center", va="center", fontsize=7, color=SOFT)
+        ax.text(9.75, .8, verdict, ha="left", va="center", fontsize=8.5)
+
+    # (e): the dilate by 3
+    title(3.92, "e", "A dilate, u = 3: position i of the new word takes the colour at the remainder of 3i")
+    ax = axes(0, 6.21, 1, -3.1, 11.75)
+    top, low = 3.55, 1.75
     ax.text(.2, top + .4, "the word c", ha="right", va="center", fontsize=9)
     ax.text(.2, low + .4, "its dilate by 3", ha="right", va="center", fontsize=9)
     for y, text in ((low - .28, "position i"), (low - .70, "3i"), (low - 1.12, "remainder of 3i")):
@@ -242,13 +259,13 @@ def definitions():
     ax.text(9.75, top + .4, "6 + 9 passes 10:\nc is proper", ha="left", va="center", fontsize=8)
     ax.text(9.75, low + .4, "2 + 3 = 5:\nnot proper", ha="left", va="center", fontsize=8)
 
-    # (e): the dilates by all four units; only a true sum in one colour is outlined
-    title(6.12, "e", "All dilates of c: two of the four are proper")
+    # (f): the dilates by all four units; only a true sum in one colour is outlined
+    title(6.18, "f", "All dilates of c: two of the four are proper")
     for k, (v, verdict) in enumerate(((1, "proper"), (3, "2 + 3 = 5"), (7, "proper"), (9, "1 + 4 = 5"))):
         w = dilate(c, v, m)
         inverse = pow(v, -1, m)
         assert (proper_prefix(w) == 9) == (verdict == "proper")
-        ax = axes(.5 * (k % 2), 6.66 + .5 * (k // 2), .5, -1.9, 12.6)
+        ax = axes(.5 * (k % 2), 6.70 + .46 * (k // 2), .5, -1.9, 12.6)
         ax.text(.25, .8, f"u = {v}", ha="right", va="center", fontsize=8.5)
         for i in range(1, m):
             cell(ax, i, .4, w[i], edge=verdict != "proper" and i in {x * inverse % m for x in (5, 6, 9)})
