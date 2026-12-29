@@ -1,302 +1,1156 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-\documentclass[
-]{article}
-\usepackage{xcolor}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\newenvironment{Shaded}{}{}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
-\newcommand{\ExtensionTok}[1]{#1}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
-\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{#1}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{#1}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-% Preamble for the pdfLaTeX build of schur-six-538-note-draft.md
-% (scripts/build-paper-538.sh). The Lean block uses six Unicode symbols;
-% pdfLaTeX needs a definition for each.
-\usepackage{newunicodechar}
-\newunicodechar{→}{\ensuremath{\rightarrow}}
-\newunicodechar{≤}{\ensuremath{\le}}
-\newunicodechar{∃}{\ensuremath{\exists}}
-\newunicodechar{∀}{\ensuremath{\forall}}
-\newunicodechar{¬}{\ensuremath{\neg}}
-\newunicodechar{∧}{\ensuremath{\wedge}}
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
-\hypersetup{
-  pdftitle={The sixth Schur number is at least 538},
-  pdfauthor={Adam McKenna},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
+\usepackage{amsmath,amsthm}
+\usepackage{libertinus}
+\usepackage{libertinust1math}
+\usepackage[scaled=.83]{beramono}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,longtable,calc,enumitem}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{1757AC}
+\usepackage[colorlinks,allcolors=link]{hyperref}
+\hypersetup{pdftitle={The sixth Schur number is at least 538},pdfauthor={Adam McKenna}}
 
-\title{The sixth Schur number is at least 538}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{leantheorem}[theorem]{Theorem (Lean)}
+\newtheorem{computation}[theorem]{Computation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rep}[1]{\langle #1\rangle}
+\newcommand{\repo}[2]{\href{https://github.com/mysticflounder/schur-numbers-research/blob/4e93a3971587fcf1380dec60ddd33e01b1fd6ba6/#1}{\texttt{#2}}}
+\newcommand{\lean}[2]{\repo{lean/ClassicalSchur/#1.lean}{#2}}
+\newcommand{\newlean}[2]{\href{https://github.com/mysticflounder/schur-numbers-research/blob/91ce06d5409553072c8ef466744579efaa23fad5/lean/ClassicalSchur/#1.lean}{\texttt{#2}}}
+\newcommand{\latest}[2]{\href{https://github.com/mysticflounder/schur-numbers-research/blob/fc30d5a50d17b40b32eb94bf64628cf66d8a461e/#1}{\texttt{#2}}}
+\newcommand{\latestlean}[2]{\latest{lean/ClassicalSchur/#1.lean}{#2}}
+\newcommand{\fork}[2]{\href{https://github.com/Hephaestus-Zero/schur-numbers-research/blob/cb4dd66acd267548dcea81e2df5f596506265325/#1}{\texttt{#2}}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\graphicspath{{figures/}}
+\newcounter{none}
+\setlist{itemsep=2pt,topsep=4pt}
+\input{generated}
+
+\title{\bfseries The sixth Schur number is at least 538\\[5pt]
+  \large\mdseries Second version, with the improvements to 545 by E\c{s}er and by Goyal,\\
+  and the frontier at 546}
 \author{Adam McKenna}
-\date{November 2026. doi:10.5281/zenodo.23937655}
+\date{December 2026\\[2pt]\small All versions: \href{https://doi.org/10.5281/zenodo.23937655}{doi:10.5281/zenodo.23937655}. Version 1: November 2026, \href{https://doi.org/10.5281/zenodo.24178815}{doi:10.5281/zenodo.24178815}}
 
 \begin{document}
 \maketitle
-\begin{abstract}
-We give an explicit partition of \(\{1,\dots,538\}\) into six sum-free
-sets. This shows \(S(6)\ge 538\) and improves the bound \(S(6)\ge 537\)
-of Chen, Zhu and Long. It also gives \(R_6(3)\ge 540\) for the Ramsey
-number of the triangle in six colours, and known recursive constructions
-give \(S(8)\ge 5382\), \(S(11)\ge 204588\) and \(S(13)\ge 2045882\). The
-partition of \(\{1,\dots,538\}\) is checked directly and in Lean 4.
+
+\begin{abstract}\noindent
+The Schur number $S(6)$ is the largest $n$ for which $\{1,\dots,n\}$ splits into six
+sum-free sets. The first version of this paper proved $S(6)\ge 538$. In December 2026
+Onur E\c{s}er proved $S(6)\ge 545$, and a partition of the same length appeared in an
+experiment published by Alana Goyal. This version keeps the partition of
+$\{1,\dots,538\}$, presents and checks both partitions of $\{1,\dots,545\}$, and
+explains how the length 545 is reached. The explanation is a short list of rules, each with a
+proof: reflection about 546, the pair $\{182,364\}$ that must break it, the sums that
+become harmless when they pass 546, and the multiplications modulo 546 that decide which
+sums do. Together they give a recipe: reflect, leave two positions blank, multiply, fill the
+blanks and change a few letters. If we reflect either published word or our own word of length 545 and fill the blanks, one more changed letter is enough to reach a proper word of length 545. We then describe the $\KnownWords$ partitions of
+$\{1,\dots,545\}$ that we know, all of which have the same shape after a suitable
+multiplication, and the $23$ families into which they fall. One pattern of $420$ positions, moved by a multiplication, recognizes all $23$ families. Finally we set out what is known about 546. A six-colouring of
+$\{1,\dots,546\}$ must break the reflection in at least four pairs, by a theorem of E\c{s}er, and in at least five if $S(5)\le 160$. It differs from every
+partition of the known families in at least 60 positions. Whether one exists is open:
+$545\le S(6)\le 1836$.
 \end{abstract}
 
-\section{1. The result}\label{the-result}
+\section{Introduction}\label{sec:intro}
 
-A set \(A\) of positive integers is \emph{sum-free} when there are no
-\(x,y\in A\) with \(x+y\in A\); the elements \(x\) and \(y\) may be
-equal. The Schur number \(S(k)\) is the largest \(n\) such that
-\(\{1,\dots,n\}\) is the union of \(k\) sum-free sets. Schur proved that
-\(S(k)\) is finite {[}Sch16{]}.
+A set $A$ of positive integers is \emph{sum-free} when there are no $x,y\in A$ with
+$x+y\in A$; the elements $x$ and $y$ may be equal. The Schur number $S(k)$ is the largest
+$n$ such that $\{1,\dots,n\}$ is the union of $k$ sum-free sets. Schur proved that $S(k)$
+is finite \cite{Sch16}. The values $S(1),\dots,S(5)$ are $1$, $4$, $13$, $44$ and $160$;
+the last is a theorem of Heule \cite{Heu18}. No further value is known. For large $k$, a recent preprint of Korsky \cite{Kor26} gives
+$S(k)\ge 2^{(1/2-o(1))\,k\sqrt{\log_2 k}}$, so that $S(k)$ would grow faster than every exponential $C^k$. Its construction gives no new bound for $k=6$.
 
-Fredricksen and Sweet gave \(S(6)\ge 536\) {[}FS00{]}, and Chen, Zhu and
-Long gave \(S(6)\ge 537\) {[}CZL26{]}. The latter is the largest lower
-bound in the sources that we read on 11 November 2026.
+We write $[n]=\{1,\dots,n\}$ and speak of colours. A colouring $c$ of $[n]$ is
+\emph{proper} when no $x,y\ge 1$ with $x+y\le n$ have $c(x)=c(y)=c(x+y)$. So $S(6)\ge n$
+says that $[n]$ has a proper colouring with six colours. We also call such a colouring a
+\emph{word} of length $n$, and $c(x)$ its letter at $x$.
 
-\textbf{Theorem 1.} \(S(6)\ge 538\).
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}clllcccc@{}}
+\toprule
+$S(6)\ge$ & Authors & Date & Source & $M$ & Split pairs & Modular sums & Proper dilates\\
+\midrule
+536 & Fredricksen, Sweet & 2000 & \cite{FS00} & 537 & 1 & 0 & 356 of 356\\
+537 & Chen, Zhu, Long & October 2026 & \cite{CZL26} & 538 & 0 & 0 & 268 of 268\\
+538 & McKenna & November 2026 & version 1 & 539 & 14 & 6 & 15 of 420\\
+545 & E\c{s}er & December 2026 & \cite{Ese26} & 546 & 3 & 2 & 12 of 144\\
+545 & Goyal & December 2026 & \cite{Goy26,GoyR} & 546 & 18 & 13 & 1 of 144\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for $S(6)$ since 2000. The last four columns describe one published
+word for each bound; \hyperref[sec:rules]{Section~\ref*{sec:rules}} defines them. In each case $M$ is one more than the length.}
+\label{tab:records}
+\end{table}
 
-\emph{Proof.} Let \(W\) be the word of 538 letters in Figure 1, and for
-\(i=1,\dots,6\) let \(C_i\) be the set of positions \(n\) such that
-letter \(n\) of \(W\) is \(i\). These six sets partition
-\(\{1,\dots,538\}\), and their sizes are \(131, 85, 58, 67, 63, 134\).
-There are \(269^2=72361\) pairs \((x,y)\) with \(1\le x\le y\) and
-\(x+y\le 538\). For each pair, the letters at positions \(x\), \(y\) and
-\(x+y\) are not all the same. So each \(C_i\) is sum-free. \(\square\)
+\hyperref[tab:records]{Table~\ref*{tab:records}} lists the lower bounds since 2000, and \hyperref[fig:records]{Figure~\ref*{fig:records}} shows the
+words. Each is a reflection about its centre, up to a few pairs of
+positions. \hyperref[sec:rules]{Section~\ref*{sec:rules}} shows how those pairs and the arithmetic of the centre
+restrict the length of a word.
 
-Figure 1. The word \(W\). Each row gives the position of its first
-letter.
+\begin{figure}[tp]
+\centering
+\includegraphics{records}
+\caption{Five record partitions. Each panel has one lane per sum-free set, ordered from the
+outermost set to the innermost, and position $M/2$ is in the middle. Black ticks mark the pairs
+$\{x,M-x\}$ whose two members lie in different sets.}
+\label{fig:records}
+\end{figure}
 
-\begin{verbatim}
-  1  1214532151 4154552214 1213122344 2151413435 2315124412
- 51  2541313532 2515141312 2334213142 5552231312 3452214421
-101  5133531314 1552443221 3122432215 1514353321 4121614245
-151  3215141545 5121412163 6214121614 5641516161 6266661413
-201  1656465161 4166626616 1616266661 6661666666 6666666636
-251  6161666666 6666666666 6666666666 6666666663 6666666166
-301  6666161666 6662616666 6626661666 6564656131 4166662616
-351  1615646541 6121412636 1214121564 5141512354 2416121412
-401  3351415151 2234221312 2344255141 3135231512 4412254321
-451  3132255524 1312433221 3141515223 5313145221 4421513253
-501  4314151244 3221312141 2255451415 12354121
-\end{verbatim}
+\paragraph{Who proved what.}
+The bound $S(6)\ge 545$ appears in the preprint of Onur E\c{s}er \cite{Ese26}, released with its
+certificate on 12~December 2026. Two days later, on 14~December, Alana Goyal published an article \cite{Goy26} that compares teams of AI
+agents with single agents on sixteen problems. One of them is the search for such partitions, and the repository of the article
+\cite{GoyR} contains a partition of $[545]$. The file with this partition is also dated 12~December, the day of E\c{s}er's preprint. The article and its
+repository take 537 as the previous record and do not refer to version~1 or to E\c{s}er's preprint.
+We report the dates that the sources give and draw no conclusion about priority. The bound $S(6)\ge 538$
+of version~1 is superseded as a bound. Its partition is still of interest here, because the
+comparison with 545 shows which of our choices held the length down.
 
-Let \(R_k(3)\) be the least \(N\) such that every colouring of the edges
-of the complete graph \(K_N\) with \(k\) colours has a monochromatic
-triangle.
+\paragraph{What is new in this version.}
+\hyperref[sec:rules]{Section~\ref*{sec:rules}} proves the rules behind the length 545 in one place. \hyperref[sec:reach]{Section~\ref*{sec:reach}}
+turns them into a recipe and records what our own search missed.
+\hyperref[sec:landscape]{Section~\ref*{sec:landscape}} describes the known words of length 545 and their 23 families, shows that one pattern of $420$ positions recognizes all of them, gives lower bounds for the modular and the palindromic variant of
+$S(6)$, and compares 545 with the five-colourings of $[160]$. \hyperref[sec:frontier]{Section~\ref*{sec:frontier}} gives the state of the question at 546, with the
+results of E\c{s}er on split pairs. The upper bound $S(6)\le1836$ now has a Lean proof. \hyperref[app:program]{Appendix~\ref*{app:program}} describes
+the program that found the word of length 538. Version~1 said that a program found it and that AI models wrote the program, but did not describe the program.
 
-\textbf{Corollary 2.} \(R_6(3)\ge 540\).
+\paragraph{Kinds of statement.}
+Statements called Lemma, Proposition, Theorem or Corollary are proved here or in the cited paper.
+A \emph{Theorem (Lean)} is proved in the Lean~4 proof assistant, in the author's public repository
+\cite{SNR} at the commit fixed in \hyperref[sec:data]{Section~\ref*{sec:data}}; we name the Lean theorem and do not repeat the proof. There are three exceptions. \hyperref[thm:small]{Theorem~\ref*{thm:small}} is in a later commit of that repository. The results on the 23 families and on 26 terminal positions (up to the number $1\,607$) that are new since 23~December are in a still later one. Each link goes to the right commit. And
+\hyperref[thm:four]{Theorem~\ref*{thm:four}} is in E\c{s}er's fork of it. A
+\emph{Computation} was checked by a program on the finite data that it names, and says nothing
+beyond those data. The bound $49$ in \hyperref[cor:mask]{Corollary~\ref*{cor:mask}} also rests on a finite check by a program; its full written argument is in the repository of this paper. A \emph{Conjecture} is open.
 
-\emph{Proof.} We use the classical construction behind
-\(S(k)\le R_k(3)-2\) {[}FS00, (2){]}. Take the vertices
-\(0,1,\dots,538\) of \(K_{539}\), and give the edge \(\{a,b\}\) the
-colour \(i\) with \(|a-b|\in C_i\). A monochromatic triangle \(a<b<d\)
-would put \(x=b-a\), \(y=d-b\) and \(x+y=d-a\) in one set \(C_i\). This
-is not possible, because \(C_i\) is sum-free. So this colouring with six
-colours has no monochromatic triangle, and neither has its restriction
-to fewer vertices. So \(R_6(3)>539\). \(\square\)
+\section{The partition of \texorpdfstring{\boldmath$\{1,\dots,538\}$}{\{1,...,538\}}}\label{sec:538}
 
-Corollary 2 improves the bound \(R_6(3)\ge 539\) of {[}CZL26{]}. The
-survey {[}Rad26, Table XIa{]} lists the earlier bound \(R_6(3)\ge 538\)
-of {[}FS00{]}.
+\begin{theorem}\label{thm:538}
+$S(6)\ge 538$.
+\end{theorem}
+\begin{proof}
+Let $W$ be the word of \hyperref[tab:W]{Table~\ref*{tab:W}}, and for $i=1,\dots,6$ let $C_i$ be the set of
+positions whose letter is $i$. These six sets partition $[538]$, and their sizes are $131$,
+$85$, $58$, $67$, $63$, $134$. There are $269^2=72\,361$ pairs $(x,y)$ with $1\le x\le y$
+and $x+y\le 538$. For each pair, the letters at $x$, $y$ and $x+y$ are not all the same. So
+each $C_i$ is sum-free.
+\end{proof}
 
-\textbf{Corollary 3.} \(S(8)\ge 5382\), \(S(11)\ge 204588\) and
-\(S(13)\ge 2045882\).
+\begin{table}[ht]
+\centering\small
+\WordW
+\caption{The word $W$ of length 538. Each row starts with the position of its first letter.}
+\label{tab:W}
+\end{table}
 
-\emph{Proof.} We use the recurrences \(S(k+2)\ge 10\,S(k)+2\) {[}BBG26,
-Section IV{]} and \(S(k+5)\ge 380\,S(k)+148\) {[}ACP22, inequality
-(6){]}. With Theorem 1 they give
-\[S(8)\ge 10\cdot 538+2=5382,\qquad S(11)\ge 380\cdot 538+148=204588,\]
-\[S(13)\ge 10\cdot 204588+2=2045882. \qquad\square\]
+The check takes a few lines in any language (\hyperref[sec:data]{Section~\ref*{sec:data}}), and a Lean proof of the same
+statement is part of version~1. The word is close to a reflection about 539: $255$ of the $269$ pairs
+$\{x,539-x\}$ have one colour.
 
-These improve the bounds \(5372\), \(204208\) and \(2042082\) of
-{[}CZL26{]}, which come from the same recurrences applied to
-\(S(6)\ge 537\).
+Version~1 deduced $R_6(3)\ge 540$, $S(8)\ge 5382$, $S(11)\ge 204\,588$ and
+$S(13)\ge 2\,045\,882$ from \hyperref[thm:538]{Theorem~\ref*{thm:538}}. All four bounds are now superseded; see \hyperref[sec:cons]{Section~\ref*{sec:cons}}.
 
-\section{2. Checks}\label{checks}
+\section{Two partitions of \texorpdfstring{\boldmath$\{1,\dots,545\}$}{\{1,...,545\}}}\label{sec:545}
 
-The following Python program holds the only computation that Theorem 1
-needs. With \texttt{W} the word of Figure 1, as one string, it prints
-\texttt{538\ {[}\textquotesingle{}1\textquotesingle{},\ \textquotesingle{}2\textquotesingle{},\ \textquotesingle{}3\textquotesingle{},\ \textquotesingle{}4\textquotesingle{},\ \textquotesingle{}5\textquotesingle{},\ \textquotesingle{}6\textquotesingle{}{]}\ {[}{]}}.
-The last item is the list of pairs \((x,y)\) with letters at \(x\),
-\(y\) and \(x+y\) all the same.
+\begin{theorem}[E\c{s}er \cite{Ese26}; also the word in Goyal's repository \cite{GoyR}]\label{thm:545}
+$S(6)\ge 545$.
+\end{theorem}
+\begin{proof}
+Each of the two words in Tables~\ref{tab:E} and~\ref{tab:G} uses six letters. There are
+$2\,(1+2+\dots+272)=74\,256$ pairs $(x,y)$ with $1\le x\le y$ and $x+y\le 545$. In each
+word, the letters at $x$, $y$ and $x+y$ are never all the same.
+\end{proof}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{w }\OperatorTok{=} \StringTok{" "} \OperatorTok{+}\NormalTok{ W}
-\NormalTok{bad }\OperatorTok{=}\NormalTok{ [(x, y) }\ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{270}\NormalTok{) }\ControlFlowTok{for}\NormalTok{ y }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(x, }\DecValTok{539} \OperatorTok{{-}}\NormalTok{ x)}
-       \ControlFlowTok{if}\NormalTok{ w[x] }\OperatorTok{==}\NormalTok{ w[y] }\OperatorTok{==}\NormalTok{ w[x }\OperatorTok{+}\NormalTok{ y]]}
-\BuiltInTok{print}\NormalTok{(}\BuiltInTok{len}\NormalTok{(W), }\BuiltInTok{sorted}\NormalTok{(}\BuiltInTok{set}\NormalTok{(W)), bad)}
-\end{Highlighting}
-\end{Shaded}
+\begin{table}[ht]
+\centering\small
+\WordE
+\caption{E\c{s}er's word \cite[Table~1]{Ese26}. The source uses the letters $0,\dots,5$; here the colours
+are named $1,\dots,6$ in the order in which they first occur. The sizes of the six sets are $147$, $80$, $107$, $66$, $83$, $62$.}
+\label{tab:E}
+\end{table}
 
-The existence of the partition is also checked in Lean 4, version
-v4.35.0-rc3. The file \texttt{lean/SchurSix538.lean} imports Lean core
-only and states, in the namespace \texttt{SchurWitness538}:
+\begin{table}[ht]
+\centering\small
+\WordG
+\caption{The word in Goyal's repository \cite{GoyR}, which lists it as six sets, with the same naming of colours. The sizes are $119$, $80$, $78$, $96$, $67$, $105$.}
+\label{tab:G}
+\end{table}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{public theorem schur\_six\_538 :}
-\NormalTok{    ∃ c : Nat → Fin 6, ∀ x y : Nat, 1 ≤ x → 1 ≤ y → x + y ≤ 538 →}
-\NormalTok{      ¬ (c x = c y ∧ c y = c (x + y))}
-\end{Highlighting}
-\end{Shaded}
+We checked both words with our own programs, which share no code with the sources. E\c{s}er
+also gives a Lean proof. Our repository has another one, the theorem
+\lean{SixClosure}{schurNumber\_six\_lower}, which takes its colouring from the family of \hyperref[thm:many]{Theorem~\ref*{thm:many}}.
 
-For the witness in the file, \(c(n)+1\) is letter \(n\) of \(W\) for
-\(1\le n\le 538\) (theorem \texttt{colouring538\_val}, which is private
-to the file). So the sets \(\{n\in\{1,\dots,538\}: c(n)=i\}\), for \(i\)
-in \texttt{Fin\ 6}, are the sets \(C_{i+1}\) of Theorem 1. Lean does not
-define \(S(k)\) or \(R_k(3)\): the step from the partition to
-\(S(6)\ge 538\) is the definition of \(S(6)\), and Corollaries 2 and 3
-are not formalized. The theorem uses the axioms \texttt{propext} and
-\texttt{Quot.sound}. This file has no \texttt{sorry} and does not use
-\texttt{native\_decide}. The file \texttt{lean/Challenge.lean} states
-the same theorem with \texttt{sorry} on purpose, for the comparator of
-the Lean package; the proof does not use it.
+\paragraph{How they were found.} E\c{s}er initiated a search with OpenAI Codex, in which a
+GPT-6.3-Astra run repaired a partly reflected colouring \cite[Sections~1.1 and~3]{Ese26}. In
+a follow-up run of Goyal's experiment a single Codex agent with GPT-6.3-Astra worked without web access; it reached
+536 in its first two rounds, and 537 and then 545 in its third \cite{GoyR}. So the two words come from separate runs of the
+same model.
 
-Corollary 3 rests on two preprints, but its three partitions are also
-checked directly, and this check uses only the tables of those
-preprints. The program \texttt{check\_recursive\_bounds.py} in the
-repository applies {[}BBG26, Table II{]} to \(W\) (8 sets,
-\(\{1,\dots,5382\}\)), {[}ACP22, Table 7{]} to \(W\) (11 sets,
-\(\{1,\dots,204588\}\)), and {[}BBG26, Table II{]} to the partition with
-11 sets (13 sets, \(\{1,\dots,2045882\}\)). It finds that each set is
-sum-free.
+\paragraph{How they compare.} Both words are reflections about 546 up to a few pairs: E\c{s}er's
+word breaks 3 of the 272 pairs $\{x,546-x\}$, and Goyal's breaks 18. They look unrelated as printed. After
+multiplication by a unit modulo 546 and a renaming of the colours, they differ in $76$ of the 545 positions, and no unit and
+renaming bring them closer. \hyperref[sec:landscape]{Section~\ref*{sec:landscape}} shows that all known words of this length are related in this way.
 
-\section{3. Data availability}\label{data-availability}
+\section{The rules}\label{sec:rules}
 
-The word, the Lean package and the program
-\texttt{check\_recursive\_bounds.py} are at
-\url{https://github.com/mysticflounder/schur-538}, under the license CC
-BY 4.0. The file \texttt{schur6-538.word} has the letters of \(W\) and
-one final newline, which must be removed to get the output stated in
-Section 2. Its SHA-256 is
+Fix $M\ge 3$ and let $c$ colour the positions $1,\dots,M-1$. We also read $c$ as a colouring of the
+nonzero residues modulo $M$. For a residue $t\ne 0$, let $\rep{t}$ be its representative in
+$[M-1]$. For the known words, $M$ is one more than the length: $M=546$ for the words of
+length 545.
 
-\texttt{9e149c007b778655afd199685ebcc76260604a44f4c322d8aa9a1d96afb71d20},
+\begin{definition}
+A pair $\{x,M-x\}$ with $x\ne M-x$ is \emph{split} when $c(x)\ne c(M-x)$, and
+\emph{matched} otherwise. The colouring is a \emph{mirror} about $M$ when no pair is split. A \emph{modular sum} is an unordered pair
+$\{x,y\}$ of nonzero residues, $x=y$ allowed, with $x+y\not\equiv 0$ and
+$c(x)=c(y)=c(x+y)$. For a unit $u$ modulo $M$, the \emph{dilate} $D_uc$ is the colouring
+$i\mapsto c(ui)$.
+\end{definition}
 
-the SHA-256 of \texttt{lean/SchurSix538.lean} is
+A dilate only relabels the residues, so it has the same number of split pairs and the same number of
+modular sums as $c$. What changes is the order of the positions, and with it the question
+which modular sums are true sums of integers.
 
-\texttt{ef4fa1757ff30ed191f7eb1af24af288ab0a67726ee52b108355402789a63b81},
+\subsection{Reflection halves the problem}
 
-and the SHA-256 of \texttt{check\_recursive\_bounds.py} is
+\begin{lemma}\label{lem:mirror}
+Let $c$ be a mirror about $M$.
+\textup{(a)} If $c$ is proper on $[M-1]$, then it has no modular sum.
+\textup{(b)} If $c$ has no modular sum, then every dilate of $c$ is proper on $[M-1]$.
+\end{lemma}
+\begin{proof}
+(a) Let $x,y,z\in[M-1]$ have one colour with $x+y\equiv z$. If $x+y=z$, then $c$ is not proper. Otherwise
+$x+y=z+M$. Then $M-y$ has the colour of $y$, and $z+(M-y)=x$ is a sum of integers in
+one colour, so again $c$ is not proper.
+(b) A sum $i+j=k$ in one colour of $D_uc$ gives the modular sum $\{ui,uj\}$ of $c$.
+\end{proof}
 
-\texttt{aa7620b4dceb9788fa2a1babca998b01f2bcf266ac1fc9aaeda896397f25ff0c}.
+Part (b) does not use the reflection. It holds for every colouring without modular sums.
 
-The repository also holds a second such word,
-\texttt{schur6-538-b.word}, which differs from \(W\) in 37 letters. The
-Lean theorem does not use it.
+A mirror is fixed by about half of its letters, so reflection halves the number of unknowns.
+Fredricksen and Sweet searched among such symmetric partitions, and they noted that multiplication by a unit
+gives another one \cite[p.~2]{FS00}. The word of length 537 is a mirror about 538.
 
-\section{Use of AI tools}\label{use-of-ai-tools}
+\subsection{A centre divisible by 3 forces one split}
 
-The word was found by a computer program whose development the author
-directed. AI models (Anthropic Claude and OpenAI GPT models) wrote the
-program. The computer checks, the Lean formalization and this note were
-produced with the AI system Claude (Anthropic; model Claude Opus 5.5)
-under the direction of the author. Separate agents of the same model
-audited the word, the Lean theorem and the partitions of Corollary 3
-with their own code. The author has checked the content and takes
-responsibility for it.
+\begin{lemma}\label{lem:three}
+If $c$ is proper on $[n]$ and $2m\le n$, then $c(m)\ne c(2m)$. So if $M=3m$, a proper colouring
+of $[M-1]$ splits the pair $\{m,2m\}$, and it is not a mirror about $M$.
+\end{lemma}
+\begin{proof}
+$m+m=2m$, and $M-m=2m$.
+\end{proof}
 
-\section{References}\label{references}
+For $M=546$ this is the pair $\{182,364\}$, since $182+182=364$. Multiplication by a unit
+$u$ does not move the obstruction: $u\equiv\pm1\pmod 3$, so $um\equiv\pm m\pmod{3m}$. The obstruction is not new. Fredricksen and Sweet \cite[p.~2]{FS00} allow
+this one pair to be split in their symmetric partitions, and E\c{s}er \cite[Section~3]{Ese26} states the obstruction for every centre $3m$. The
+program that found the word of length 538 used the lemma to skip such centres. That was too strong. The lemma excludes exact mirrors about
+multiples of 3. It does not exclude words with that one pair split, and the word of length 536 has been an example since 2000: $537=3\cdot179$, and its only split pair is
+$\{179,358\}$. \hyperref[fig:folded]{Figure~\ref*{fig:folded}} shows the same situation for four colours, where $S(4)=44$ and $45=3\cdot15$.
+There are $273$ proper four-colourings of $[44]$ up to the names of the colours \cite{FS00,Heu18}. Each splits at most six pairs about 45, and for
+$24$ of them $\{15,30\}$ is the only split pair.
 
+\begin{figure}[ht]
+\centering
+\includegraphics{folded}
+\caption{Two proper four-colourings of $[44]$, folded so that $x$ stands above $45-x$. (a) Only the
+compulsory pair $\{15,30\}$ is split, and there is no modular sum. (b) The letter at 33 is
+changed. Now $33+33=45+21$ is a modular sum, but not a sum of integers in $[44]$, so the word is
+still proper. As \hyperref[prop:split]{Proposition~\ref*{prop:split}} requires, its summand 33 lies in a split pair.}
+\label{fig:folded}
+\end{figure}
+
+\subsection{A sum that passes the centre is harmless}
+
+A modular sum $\{x,y\}$ is \emph{ordinary at $u$} when
+$\rep{u^{-1}x}+\rep{u^{-1}y}<M$, and it \emph{wraps at $u$} otherwise.
+
+\begin{proposition}\label{prop:wrap}
+Let $u$ be a unit modulo $M$. The longest proper prefix of $D_uc$ has length
+\[
+ \min\bigl\{\rep{u^{-1}(x+y)}\;:\;\{x,y\}\text{ is a modular sum that is ordinary at }u\bigr\}-1,
+\]
+and it has length $M-1$ when every modular sum wraps at $u$.
+\end{proposition}
+\begin{proof}
+If $i+j=k\le M-1$ in one colour of $D_uc$, then $\{ui,uj\}$ is a modular sum of $c$. It is ordinary at
+$u$, because $\rep{u^{-1}ui}+\rep{u^{-1}uj}=i+j<M$, and $k=\rep{u^{-1}(ui+uj)}$. Conversely, let
+$\{x,y\}$ be ordinary at $u$, and put $i=\rep{u^{-1}x}$ and $j=\rep{u^{-1}y}$. Then
+$i+j<M$ is the representative of $u^{-1}(x+y)$, and $i$, $j$, $i+j$ have one colour in $D_uc$.
+So the numbers in the set are the positions at which a sum in one colour ends. The first
+of them bounds the prefix.
+\end{proof}
+
+The words of length 536 and 537 in \hyperref[tab:records]{Table~\ref*{tab:records}} have no modular sum and do not need this rule.
+The words of length 538 and 545 have modular sums, and they are proper because each of those sums wraps. A word that stops early in one order of the
+residues can be proper to the end in another order. \hyperref[fig:dilation]{Figure~\ref*{fig:dilation}} shows this for a word from
+our own search.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{dilation}
+\caption{The same word can fail in one order and be proper in another. Take our stored search word, completed by reflection (\hyperref[sec:missed]{Section~\ref*{sec:missed}}), and reorder it by each of the $144$ units $u$ modulo $546$, the multipliers. Top: how far each
+reordered word is proper. Only $12$ reach $545$. Bottom: the reason. The word has just two modular sums. A bar shows the two summands end to end, after the reordering. If the bar ends before $546$, it is a true sum in one colour, and the word breaks there. If it passes $546$, it does no harm.
+In the stored order one bar ends at $535$, so the word is proper only up to $534$. With the multiplier $103$ both bars pass $546$, and the word is proper up to $545$. This is \hyperref[prop:wrap]{Proposition~\ref*{prop:wrap}}.}
+\label{fig:dilation}
+\end{figure}
+
+\begin{corollary}\label{cor:half}
+A modular sum of $c$ is ordinary at one of the units $u$ and $-u$ and wraps at the other. So if $c$ has a modular sum, then at most
+half of its dilates are proper on $[M-1]$.
+\end{corollary}
+\begin{proof}
+For a residue $t\ne0$ we have $\rep{-t}=M-\rep{t}$. So the two numbers $\rep{u^{-1}x}+\rep{u^{-1}y}$ and $\rep{-u^{-1}x}+\rep{-u^{-1}y}$ add to
+$2M$. Neither is $M$, because $x+y\not\equiv0$. So one of them is less than $M$ and the other is greater. By
+\hyperref[prop:wrap]{Proposition~\ref*{prop:wrap}}, at most one of $D_uc$ and $D_{-u}c$ is proper on $[M-1]$, and $u\not\equiv-u$ because $M\ge3$.
+\end{proof}
+
+\subsection{Where the modular sums can sit}
+
+\begin{proposition}\label{prop:split}
+Suppose that some dilate of $c$ is proper on $[M-1]$. Then both summands of every
+modular sum lie in split pairs. If $c$ has $s$ split pairs, it has at most $s(s+1)/2$
+modular sums.
+\end{proposition}
+\begin{proof}
+Replace $c$ by the proper dilate; split pairs and modular sums correspond. Now let $x+y\equiv z$ be a modular
+sum, with $x,y,z\in[M-1]$. It is not a sum of integers, so $x+y=z+M$. If $c(M-x)=c(x)$, then
+$z+(M-x)=y$ is a sum of integers in one colour, which is not possible. So $\{x,M-x\}$ is split,
+and by symmetry so is $\{y,M-y\}$.
+
+For the count, let $p,q<M/2$ be the smaller members of two split pairs, $p\ne q$. A modular sum with one summand in
+each pair is $\{M-p,M-q\}$, or $\{p,M-q\}$ with $p>q$, or $\{M-p,q\}$ with $q>p$, because the
+integers must add to more than $M$. The last two exclude each other. The first and the second
+together would give $c(M-p)=c(M-q)=c(p)$, and the first and the third would give
+$c(M-q)=c(M-p)=c(q)$; both contradict that the pairs are split. So there is at most one such sum. Inside one split pair the only possible
+sum is $\{M-p,M-p\}$, since $p+p<M$ and $p+(M-p)=M$. This gives at most
+$s(s-1)/2+s$ modular sums.
+\end{proof}
+
+Under the hypotheses of the proposition, the bound is never attained when $M=3m$. The pair $\{m,2m\}$ is split by \hyperref[lem:three]{Lemma~\ref*{lem:three}}. The only possible modular sum inside it is $2m+2m\equiv m$, and
+$c(m)\ne c(2m)$. So there are at most $s(s+1)/2-1$ modular sums.
+
+\begin{corollary}\label{cor:one}
+Let $M=3m$, let some dilate of $c$ be proper on $[M-1]$, and let $\{m,2m\}$ be the only split
+pair. Then $c$ has no modular sum, and every dilate of $c$ is proper on $[M-1]$.
+\end{corollary}
+\begin{proof}
+By \hyperref[prop:split]{Proposition~\ref*{prop:split}} both summands lie in $\{m,2m\}$, and they have one colour, so they are equal. But
+$m+m=2m$ and $2m+2m\equiv m$, and $m$ and $2m$ have different colours. So there is no modular sum, and
+\hyperref[prop:wrap]{Proposition~\ref*{prop:wrap}} applies at every unit.
+\end{proof}
+
+\hyperref[cor:one]{Corollary~\ref*{cor:one}} explains the first row of \hyperref[tab:records]{Table~\ref*{tab:records}}: all $356$ dilates of the word of length
+536 are proper. It does not apply to the known words of length 545 (\hyperref[sec:landscape]{Section~\ref*{sec:landscape}}). Each of them has a second
+split pair and at least two modular sums, so at most half of its dilates are proper by \hyperref[cor:half]{Corollary~\ref*{cor:half}}. For the two
+published words the numbers are 12 and 1 of 144.
+
+\subsection{Why a word stops}
+
+\begin{lemma}\label{lem:block}
+Let $c$ be proper on $[M-1]$. The colouring that gives $M$ the colour $a$ and keeps all other letters is
+proper on $[M]$ when no pair $\{x,M-x\}$ has both members of colour $a$ (including $x=M/2$ when
+$M$ is even), and it is not proper otherwise. In particular, in a proper colouring of $[M]$, every
+position below $M$ with the colour of $M$ lies in a split pair.
+\end{lemma}
+\begin{proof}
+The new sums are $x+(M-x)=M$.
+\end{proof}
+
+We say that a pair $\{x,M-x\}$ whose members both have colour $a$ \emph{blocks} $a$ at $M$; here $x=M/2$ is allowed. Reflection creates blocking pairs: a mirror
+blocks each of its colours at $M$. So a mirror about $M$ that uses all six colours stops at
+$M-1$, and a longer word needs another centre. E\c{s}er's word has between 31 and
+73 blocking pairs in each colour at 546, and Goyal's between 30 and 56.
+
+\subsection{Punctured mirrors}
+
+By \hyperref[lem:three]{Lemma~\ref*{lem:three}} an exact mirror about 546 is not possible. The nearest possible object leaves the
+compulsory pair blank.
+
+\begin{definition}
+Let $M=3m$. A \emph{punctured mirror} is a mirror colouring of the nonzero residues other than $m$ and $2m$. The
+punctured mirror \emph{of} a word $c$ takes the letters of $c$ at the positions
+$x\le M/2$, $x\ne m$, and reflects them.
+\end{definition}
+
+\begin{lemma}\label{lem:punctured}
+Let $M=3m$, let $c$ be proper on $[M-1]$, and suppose that its punctured mirror has a modular sum.
+Then there are $x,y,z\le M/2$, none of them $m$, with one colour in $c$ and $x+y+z=M$, and all three pairs $\{x,M-x\}$,
+$\{y,M-y\}$, $\{z,M-z\}$ are split in $c$.
+\end{lemma}
+\begin{proof}
+Replace each residue $t$ of the modular sum by $\min(t,M-t)$. This gives $x,y,z\le M/2$ of one
+colour, none equal to $m$, with $\pm x\pm y\pm z\equiv0$ for some choice of signs. If the signs are not all equal, then, after a change of names, $x+y\equiv z$ with
+$0<x+y\le M$ and $0<z\le M/2$, so $x+y=z$. This contradicts that $c$ is proper. So $x+y+z\equiv0$, and
+$0<x+y+z\le 3M/2$ gives $x+y+z=M$. Then $x+y=M-z$ is a position of $c$, and
+$c(M-z)\ne c(z)$ because $c$ is proper. The same holds for $x$ and $y$.
+\end{proof}
+
+The three numbers $x,y,z$ are not all equal, since none of them is $m$, and $\{m,2m\}$ is split as well. So the punctured mirror of a word with
+at most two split pairs has no modular sum. With more split pairs a modular sum is possible, but only among the split pairs, and $\KnownNotFree$ of the known words
+of \hyperref[sec:landscape]{Section~\ref*{sec:landscape}} have one. The
+punctured mirrors of both words of \hyperref[sec:545]{Section~\ref*{sec:545}} have no modular sum. Such an object is easier to
+search for than a proper word: for $M=546$ it has $272$ unknown letters, and by the argument of \hyperref[lem:mirror]{Lemma~\ref*{lem:mirror}}(b) all of its
+$144$ dilates are again free of modular sums.
+
+\subsection{The upper half is an easy problem}
+
+\begin{lemma}[after {\cite[Section~3]{Ese26}}]\label{lem:upper}
+Let $h\le n\le 2h+1$ and let $c$ be proper on $[h]$. An assignment of colours to $h+1,\dots,n$ extends
+$c$ to a proper colouring of $[n]$ when both conditions hold, and in no other case:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item no $z>h$ has the colour of two positions $x\le y\le h$ with $x+y=z$ and $c(x)=c(y)$;
+\item no $z<z'$ above $h$ have one colour together with the position $z'-z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Two positions above $h$ add to at least $2h+3>n$ if they are different and to at least $2h+2>n$ if
+they are equal. So a sum in one colour that ends above $h$ has at most one summand above $h$. If it has none, it violates (i). If
+it has one, call it $z$ and the total $z'$; then $z'-z\le n-h-1\le h$, and it violates (ii). Conversely, a violation of (i) or of (ii) is
+a sum in one colour.
+\end{proof}
+
+E\c{s}er uses $n=545$ and $h=273$, and states that the two conditions suffice. Condition (i) removes colours from single positions and (ii)
+restricts pairs of positions, so the upper half is a list-colouring problem with constraints on at
+most two positions. This is much smaller than the original problem, where a constraint
+concerns up to three positions.
+
+\section{Reaching 545}\label{sec:reach}
+
+\subsection{The recipe}
+
+The rules combine into a procedure for a centre $M=3m$.
+
+\begin{enumerate}
+\item \textbf{Reflect.} Find a punctured mirror about $M$ without modular sums.
+\item \textbf{Multiply.} Form its dilates by all units modulo $M$. None has a modular sum.
+\item \textbf{Fill.} Give $m$ and $2m$ two different colours.
+\item \textbf{Repair.} Change a few letters, without keeping the reflection, until the word is
+proper. \hyperref[lem:upper]{Lemma~\ref*{lem:upper}} allows the two halves to be treated one after the other.
+\item \textbf{Read off all orders.} Reflect and multiply the result, too, and keep the longest proper prefix over all
+units (\hyperref[prop:wrap]{Proposition~\ref*{prop:wrap}}).
+\end{enumerate}
+
+\paragraph{An example.} E\c{s}er's reconstruction \cite[Section~3]{Ese26} is a short
+instance. In the names of \hyperref[tab:E]{Table~\ref*{tab:E}}, start from the first $273$ letters and reflect them.
+The only sum in one colour is $182+182=364$. Give 364 the colour 3 instead of 1. Now the only
+such sum is $43+321=364$. Give 321 the colour 5 instead of 3. Now there is none, and the word is proper on
+$[545]$. It has the two split pairs $\{182,364\}$ and $\{225,321\}$. The printed word also changes
+position 545 from 1 to 3, which is not needed. \hyperref[prop:split]{Proposition~\ref*{prop:split}} can be seen at work: the two modular sums of the
+printed word are $225+364\equiv43$ and $321+321\equiv96$, and their summands
+$225$, $364$ and $321$ all lie in split pairs.
+
+\begin{computation}\label{comp:recipe}
+Take the punctured mirrors of E\c{s}er's word, of Goyal's word and of the search word of
+\hyperref[sec:missed]{Section~\ref*{sec:missed}}. None has a modular sum. For each of the three, filling the two blanks and
+changing exactly one further letter gives a proper word of length 545 at $24$ of the $144$ units. At
+no unit is the filling alone enough. For the words as printed in Tables~\ref{tab:E}, \ref{tab:G} and~\ref{tab:O}, the unit $1$ is one of the $24$.
+\end{computation}
+
+So for these three punctured mirrors the last step to 545 is very short, at the right units. At the other $120$ units more than one change is
+needed, and a search that works at one fixed unit is likely not to see that it is close. The short last step is not a general rule. For one known word with eight split pairs, the punctured mirror has no modular sum, but at no unit
+is a single further change enough.
+
+\subsection{One shape in three orders}
+
+The words of length 537 and 538 in \hyperref[fig:records]{Figure~\ref*{fig:records}} have a large set in the middle and five sets
+around it, the shape of Schur's construction $S(k+1)\ge3S(k)+1$. The words of length 545 seem not to have it. This is an
+effect of the order. For each of them there is a unit that gathers one colour in the middle block
+(\hyperref[fig:nested]{Figure~\ref*{fig:nested}}). In that order the three words are nearly the same, but none of them
+is proper to 545: two stop at 534 and one at 361. The order that shows the structure is not the order in
+which the word is proper, and this holds for every known word (\hyperref[comp:list]{Computation~\ref*{comp:list}}(c)).
+
+\begin{figure}[t]
+\centering
+\includegraphics{nested}
+\caption{The two published words and our search word, each after the dilation that gathers one
+colour between 158 and 388. The colours are matched to those of the search word. The vertical line
+marks the end of the longest proper prefix. After reflection of the last eleven letters
+the search word agrees with E\c{s}er's word at 509 of the 545 positions and with Goyal's at 468.}
+\label{fig:nested}
+\end{figure}
+
+\subsection{From 538 to 545: what changed}\label{sec:changes}
+
+\hyperref[tab:changes]{Table~\ref*{tab:changes}} compares the decisions in the program search that found the word of length 538
+(\hyperref[app:program]{Appendix~\ref*{app:program}}) with those that lead to 545. The rules of
+\hyperref[sec:rules]{Section~\ref*{sec:rules}} explain the choices on the right.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{.13\linewidth}>{\raggedright}p{.37\linewidth}>{\raggedright\arraybackslash}p{.42\linewidth}@{}}
+\toprule
+Decision & Our search for 538 and 539 & What led to 545\\
+\midrule
+Centre & Lengths $L$ with $3\mid L+1$ were skipped in the symmetric stage, because no exact mirror exists. &
+A multiple of 3 is allowed. One pair is split by force (\hyperref[lem:three]{Lemma~\ref*{lem:three}}); the lemma puts no condition on the others.\\
+\addlinespace
+Symmetry & Exact mirror first, then growth without symmetry. & Mirror with two blanks, then a few more
+split pairs (\hyperref[lem:punctured]{Lemma~\ref*{lem:punctured}}).\\
+\addlinespace
+Modular sums & A mirror has none, so none were counted. & Every known word has at least two. Each must wrap
+(\hyperref[prop:wrap]{Proposition~\ref*{prop:wrap}}), and its summands lie in split pairs (\hyperref[prop:split]{Proposition~\ref*{prop:split}}).\\
+\addlinespace
+Order of the positions & One order, the one in which the program wrote the word. & All $\varphi(M)$ dilates. The good
+units are a small part: 12 of 144 for E\c{s}er's word, one for Goyal's.\\
+\addlinespace
+Score & Longest proper prefix as written, towards a fixed length. & Longest proper prefix over all
+dilates of the reflected word, with no fixed length.\\
+\addlinespace
+Completion & Letters added one at a time. & Lower half first, then the upper half as a problem with
+constraints on at most two positions (\hyperref[lem:upper]{Lemma~\ref*{lem:upper}}).\\
+\bottomrule
+\end{tabular}
+\caption{Search decisions behind 538 and behind 545.}
+\label{tab:changes}
+\end{table}
+
+\subsection{What our search missed}\label{sec:missed}
+
+Our search aimed at the length 538 until version~1 and at 539 after it. In almost all runs it scored a word by its longest proper prefix as written.
+E\c{s}er's preprint describes a reindexing by 305 modulo 546. After reading it we applied the same idea to words that our search had stored,
+on 13~December 2026:
+\begin{quote}
+keep the letters $1,\dots,534$; set $c(x)=c(546-x)$ for $x=535,\dots,545$; form all $144$ dilates.
+\end{quote}
+Stored words that had stopped at 534 became proper words of length 545.
+We had singled out sixteen such words as one family. They come from runs that began between 30~October and 1~November 2026, and five of them convert. A
+later scan of the logs of the loop that wrote the programs found $30$ such words, of which $11$ convert. The stored runs of program 1076 (\hyperref[app:program]{Appendix~\ref*{app:program}})
+contain more: $98$ of their final words are of this kind, and $57$ of those convert. The earliest word that converts is the
+search word of Figures~\ref{fig:dilation} and~\ref{fig:nested}, logged on 31~October 2026 at 00:32 UTC. Its dilate by 103 is
+\hyperref[tab:O]{Table~\ref*{tab:O}}. In a later benchmark of $14\,400$ runs that started from no stored word, $22$ final
+words were near-mirrors about 546, and $11$ of them convert. That is one word of length 545 for each $9.7$
+CPU hours.
+
+\begin{table}[ht]
+\centering\small
+\WordO
+\caption{Our word of length 545, formed on 13~December 2026 from a stored search word. The sizes are $64$, $112$, $142$, $77$, $83$, $67$.}
+\label{tab:O}
+\end{table}
+
+We did not know before 13~December that these words convert, no record of ours shows a word of length 545 before that date, and
+we claim no priority for the bound. The point is methodological. The structure needed for 545 had been in
+the output of the program for six weeks. The score did not show it, because \hyperref[prop:wrap]{Proposition~\ref*{prop:wrap}} was not part of the score.
+Our records give about $2\,119$ CPU hours for attempts to complete the first 64 letters of fifteen such words in their written order, and $661$ CPU
+hours for a search for near-mirrors about 540, control runs included. The counts in this subsection come from our search records, which are not
+public, and the reader can check only the word of \hyperref[tab:O]{Table~\ref*{tab:O}}.
+
+\section{The known words of length 545}\label{sec:landscape}
+
+After 13~December we collected words of length 545 from repairs, changes of single
+letters, dilations and new searches. On 26~December 2026 our databases and the two lists in the repository \cite{SNR} together held
+$\KnownWords$ of them, distinct up to the names of the colours. We call these the \emph{known words}. The lists contain $149\,175$ of them; the
+others are not public. The known words are not an independent sample, since most were derived from other known words.
+
+\begin{computation}\label{comp:list}
+For the $\KnownWords$ known words, with $M=546$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Each is proper on $[545]$. It has between $\KnownMinS$ and $\KnownMaxS$ split pairs and between $\KnownMinB$ and $\KnownMaxB$ modular sums.
+\item Each colour is blocked at 546 by at least $\KnownBlock$ pairs.
+\item Over the $144$ dilates of a word, the latest position at which a colour occurs for the first time is $158$. No dilate in which a colour starts at $158$ is proper on $[545]$.
+\item The punctured mirrors of $\KnownFree$ of the words have no modular sum.
+\end{enumerate}
+\end{computation}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{landscape}
+\caption{How far the $\KnownWords$ known words of length 545 are from an exact mirror. Each square stands for all known words with the given number of split pairs and of modular sums, and its shade
+shows how many there are, on a logarithmic scale. A white place has none. Most words are at the lower left: $63\,\%$ have at most six split pairs. The fullest square, with four split pairs and two modular sums, holds $\KnownPeak$ words.
+No proper word can lie in the grey area, by the bound $s(s+1)/2$ of \hyperref[prop:split]{Proposition~\ref*{prop:split}}. The orange line is the largest number of modular sums among all words of the 23 families of \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}}, known or not. The dots mark the words of Tables~\ref{tab:E}, \ref{tab:G} and~\ref{tab:O}.}
+\label{fig:landscape}
+\end{figure}
+
+The cluster at the lower left of \hyperref[fig:landscape]{Figure~\ref*{fig:landscape}} shows where we searched, not where the words are. Over all words of the 23 families the mean number of split pairs is $28.5$, and only about one word in $10^{10}$ has at most six (from the counts of \latest{research/edit-bound-545/modular_families.py}{modular\_families.py}). The bound $s(s+1)/2$ of \hyperref[prop:split]{Proposition~\ref*{prop:split}} is not attained by any proper word here, because $3$ divides $546$.
+
+By (b), no known word extends to 546 with its letters kept. By (c), every
+known word has an order in which the first $157$ letters use only five colours. This is the shape of \hyperref[fig:nested]{Figure~\ref*{fig:nested}}. Fredricksen and
+Sweet \cite[p.~2]{FS00} study the same number for symmetric partitions and call it the e-depth. By (a), no known word is free of modular sums. Whether a proper word of length 545 with $\{182,364\}$ as its only split
+pair exists is open; by \hyperref[cor:one]{Corollary~\ref*{cor:one}} all $144$ of its dilates would be proper.
+
+\paragraph{Locked positions.} Many positions of a known word cannot change on their own. Start from a set of
+positions with fixed colours, and remove a position when it could take another colour without creating a sum in one colour among the
+remaining fixed positions. Repeat until no position can be removed. We call the result a \emph{locked pattern}.
+A word \emph{completes} a pattern when it agrees with the pattern at every fixed position, up to the names of the colours.
+The \emph{family} of a pattern consists of its proper completions on $[545]$. A sequence of single-position changes
+through proper colourings of $[545]$ preserves the pattern. At the first change of a fixed position, its new colour
+would give a monochromatic sum with positions whose colours are still fixed.
+
+\begin{computation}\label{comp:patterns}
+The construction, started from the singleton positions in each of $3\,072$ published products of partitions
+\textup{(\repo{research/independent-site-family/packing3072/README.md}{packing3072})}, gives $23$ patterns with $423$ to $449$ fixed positions.
+For each pair of patterns, two positions fixed in both have the same colour in one pattern and different colours in the other.
+Thus the families are disjoint even after renaming the colours, and each of the $\KnownWords$ known words belongs to exactly one.
+Counting all proper completions of the $23$ patterns by
+\repo{research/independent-site-family/packing3072/locked-check.py}{integer variable elimination} gives
+\[
+ 712\,826\,054\,562\,792\,178\,056\,737\,849\,344\approx 7.1\cdot10^{29}.
+\]
+These are distinct partitions of $[545]$, including completions beyond the original products. Among all of them the largest number of split pairs is $59$ and the largest number of modular sums is $56$ (\latest{research/edit-bound-545/modular-families.md}{modular-families}).
+For a proper word on $[545]$, agreement on a pattern's fixed sites through 131 under one colour renaming suffices for family membership.
+There are $99$ to $118$ such sites per pattern. A finite check recovered the rest of each pattern by propagating
+the Schur constraints through 545. It added a later fixed colour when all five alternatives gave contradictions
+under propagation. The check used only the fixed sites through 131 as initial assignments.
+\end{computation}
+
+\subsection{One pattern for all families}\label{sec:onepattern}
+
+Each of the $23$ patterns except pattern~4 contains a dilate of one single pattern and has at most $29$ further fixed positions (\hyperref[comp:mask]{Computation~\ref*{comp:mask}}). Let $K$ be the pattern of \hyperref[tab:K]{Table~\ref*{tab:K}}. It fixes $420$ positions with six colours and leaves $125$ free. It
+comes from pattern~4: drop the seven fixed positions $3$, $63$, $67$, $86$, $105$, $151$ and $267$, and add the positions $182$, $202$, $441$ and $524$, which pattern~4 leaves free although
+each has only one possible colour in its completions. We read $K$ on the residues modulo $546$. For a unit $u$, the dilate $D_uK$ fixes the position $i$ when $K$ fixes $ui$, with the same colour. A word
+\emph{contains} $D_uK$ when it agrees with $D_uK$ at every fixed position, up to the names of the colours.
+\hyperref[fig:common]{Figure~\ref*{fig:common}} shows the $23$ patterns before and after the dilation is undone.
+
+\begin{table}[ht]
+\centering\small
+\WordK
+\caption{The common pattern $K$ of the 23 families. A dot is a free position.}
+\label{tab:K}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{common}
+\caption{The $23$ families have one pattern in common. Each row is the pattern of one family, a coloured stripe for each fixed position and white for each free one. (a) In their own orders the patterns look unrelated. (b) The same patterns after the multiplier in the name is undone. All rows now
+show the same picture, and the bottom row is what they share, the pattern $K$. The colours are matched to those of $K$, and all rows of (b) are drawn in one further common order that gathers a colour in the middle. The rows of (b) differ only at positions that are free in $K$, except that Dilate~1 leaves four positions of $K$ free, although their colours are
+forced. The dots show which pair each pattern splits: $\{257,289\}$ or $\{267,279\}$ in the order of $K$.}
+\label{fig:common}
+\end{figure}
+
+\begin{leantheorem}[\latestlean{SingleMask545}{SingleMask.inPatterns\_iff\_match}, \latestlean{SingleMask545}{SingleMask.unique\_match}]\label{thm:mask}
+Let $w$ be a proper word of length 545.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $w$ lies in one of the $23$ families, then $w$ contains $D_uK$ for exactly one unit $u$ modulo $546$, and with exactly one matching of the colours. This $u$ is one of $20$ units (\latestlean{SingleMask545}{SingleMask.Matches.recognize}).
+\item If $w$ contains $D_uK$ for some unit $u$, then $w$ lies in one of the $23$ families.
+\item No proper six-colouring of $[546]$ contains $D_uK$ for any unit $u$ (\latestlean{SingleMask545}{SingleMask.avoid\_of\_546}).
+\end{enumerate}
+\end{leantheorem}
+
+So a single test with $420$ positions and $144$ units decides whether a proper word of length 545 belongs to the known families, without a list of the families. By the same Lean theorem, $D_uK$ has no proper completion on $[545]$ for the other $124$ units. Seventeen units belong to one family each. The other three, $85$, $493$ and $205$, belong to the
+pairs 1 and 2, 7 and 19, and 10 and 16. These are the pairs at distance $4$, so the $20$ units correspond to the $20$ groups of \hyperref[comp:groups]{Computation~\ref*{comp:groups}}.
+
+\begin{computation}\label{comp:mask}
+For each of the $22$ patterns other than pattern~4, all $420$ fixed positions of $D_uK$, with the unit $u$ of its family, are fixed positions of the pattern, with matching colours. The pattern fixes $18$ to $29$ further positions.
+Conversely, in the order of $K$, the positions that all $22$ patterns fix with the same colour are exactly the $420$ fixed positions of $K$. The only other position that all of them fix is $364$, and there two different colours occur.
+No two fixed positions of $K$ form a split pair. For the $21$ patterns that split a second pair $\{p,546-p\}$, the residue $up$ is $\pm257$ in ten cases and $\pm267$ in the other eleven.
+\end{computation}
+
+\paragraph{Names of the families.} We name each family after the dilate of $K$ that its words contain. For $17$ of the $20$ units there is one family, and we call it \emph{Dilate~$u$}. For $u=85$, $205$ and $493$ there are two. In the order of $K$, the pattern of one splits
+$\{257,289\}$ and that of the other $\{267,279\}$, and we call them \emph{Dilate~$u$, pair~257} and \emph{Dilate~$u$, pair~267}. So the name says how to find the common part of a family: the colour of $i$ is the colour that $K$ gives to $ui$.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}\FamilyTable
+\caption{The 23 families. \emph{Fixed} counts the fixed positions of the pattern, \emph{known words} our verified words in the family, and \emph{size}
+all partitions in the family, in units of $10^{27}$. The numbers follow the first occurrence of each pattern in the output of
+\repo{research/edit-bound-545/scan.py}{scan.py}.}
+\label{tab:family-names}
+\end{table}
+
+\begin{corollary}\label{cor:mask}
+Let $f$ be a proper six-colouring of $[546]$ and $u$ a unit modulo $546$. For every matching of the colours, $f$ differs from $D_uK$ in at least $49$ of its $420$ fixed positions. For $u=1$
+the number is at least $53$.
+\end{corollary}
+\begin{proof}
+Let $a$ be the colour of $D_uK$ matched with $f(546)$, and call $\{x,546-x\}$ an $a$-pair when $D_uK$ fixes both members in colour $a$. In each $a$-pair $f$ differs from $D_uK$ in at least one member, since $x+(546-x)=546$. Multiplication by a unit
+permutes the pairs, so there are as many $a$-pairs as in $K$: $32$, $40$, $35$, $26$, $41$ or $33$ for the colours $1$ to $6$.
+
+Now take one $a$-pair. For one of its members, $x$, the colour of $f$ is matched with some $b\ne a$. Let $D_uK$ fix $y$ and $z$ in colour $b$, where one of $x$, $y$, $z$ is the sum of the other two and $y=z$ is allowed, or let $y=z=2x$. Then $f$ differs from $D_uK$ at
+$y$ or at $z$. Disjoint sets $\{y,z\}$ of this kind give different positions, and these have colour $b$ in $D_uK$, so they are not in an $a$-pair.
+
+Suppose that $f$ differs from $D_uK$ in at most $48$ fixed positions. The $a$-pairs use up a part of the $48$, and the rest is divided among the other five colours. There are $144\cdot6=864$ cases for the unit and the colour $a$. In $422$ of them a direct count of forced changes already gives at least $49$. In the other $442$ a program went through all such divisions.
+For each division, the changes that the $a$-pairs force in the colours $b$, the positions that can then only have one or two colours, and the pairs about $546$ that must then be split lead to a contradiction. So the number is at least $49$. The written argument and the program are in the folder
+\texttt{paper/common49} of the repository of this paper. A second program, written separately and not public, repeated the check for the last $12\,872$ divisions.
+
+For $u=1$ let $w$ be a word of family~4, which contains $K$. By \hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}}, $f$ differs from $w$ in at least $60$ fixed positions of the pattern. Of these positions $7$ are not fixed
+in $K$, and at the others $w$ agrees with $K$. This leaves $53$.
+\end{proof}
+
+\hyperref[thm:mask]{Theorem~\ref*{thm:mask}} describes the known families. It does not say that every proper word of length 545 contains a dilate of $K$.
+
+\subsection{The families in detail}
+
+\begin{figure}[p]
+\centering
+\includegraphics{family-paintings}
+\caption{One proper 545-colouring from each family, displayed after dilation by the indicated unit $u$ modulo 546 and a colour renaming that aligns it with the search word in \hyperref[fig:nested]{Figure~\ref*{fig:nested}}. Each colour has a lane. The ticks mark the endpoints of the split pairs about 546. The unit $u$ here aligns a word with the search word and differs from the unit in the name of its family.}
+\label{fig:family-paintings}
+\end{figure}
+
+\hyperref[fig:patterns]{Figure~\ref*{fig:patterns}} overlays the $23$ patterns in the site order of \hyperref[fig:nested]{Figure~\ref*{fig:nested}}.
+In these coordinates each pattern disagrees with our search word at no more than $10$ of its fixed
+positions. Of the $2\,319$ free positions in the $23$ rows, $1\,745$ lie between 158 and 388, the range of the middle block. So all known words of length
+545 share this broad shape across the $23$ families. In their original site orders, the words of E\c{s}er and Goyal and our word
+complete patterns 11, 2 and 15, respectively.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{patterns}
+\caption{Top: the 23 locked patterns after dilation and colour renaming. Each lane shows sites fixed to its colour, with stronger shading where more patterns fix that colour. The middle bars count the patterns leaving each site free. The bottom lanes show the colours allowed by one product of partitions in the same site order. Pale marks show sites with a single allowed colour, and strong marks show sites with a choice.}
+\label{fig:patterns}
+\end{figure}
+
+\paragraph{What a pattern says.} The fixed positions of a pattern have the stated colours in every completion, after one renaming of the colours. The pattern
+says nothing by itself about the free positions. Their colours still have to make the word proper, so they are not independent choices. A picture in
+\hyperref[fig:family-paintings]{Figure~\ref*{fig:family-paintings}} shows one member, and its features need not hold for the whole family. The families are sets of completions, but each of them is also
+connected.
+
+\begin{leantheorem}[\latestlean{SafeOrderCheck545}{SafeCheck.renamed\_component}, \latestlean{SafeOrderCheck545}{SafeCheck.diameter}, \latestlean{DistinctComponents545}{distinct\_components}]\label{thm:components}
+\textup{(a)} Any two words of one family are joined, up to the names of the colours, by a sequence of at most $243$ changes of single letters in which every word is proper on $[545]$. \textup{(b)} No such sequence leads out of a family. In particular it never joins two of the $23$ families.
+\end{leantheorem}
+
+So under changes of single letters the families are $23$ separate components of the graph of all proper words of length 545, when words that differ only in the names of the colours are identified. If the names are kept, each family gives $6!=720$ components,
+because every pattern fixes positions of all six colours and no change of a single letter can alter a fixed position. Whether there are other components is open.
+
+To find the family of a proper word of length 545, compare it with each pattern at the fixed positions. All positions with one colour of the pattern
+must have one colour in the word, and different colours of the pattern different colours in the word. At most one pattern passes. A shorter word can pass this test at all its positions and still have no
+completion of length 545. The families are not closed under dilation: a proper dilate of a word in one family can lie in another.
+
+\begin{computation}\label{comp:common}
+In the original order of the positions, all $23$ patterns fix the $20$ positions
+\[2,16,20,39,69,88,91,99,117,135,195,219,261,327,351,429,455,507,526,544.\]
+Each of the pairs $\{x,546-x\}$ with $x=2,20,39,91,117,195$ is matched in every pattern. The positions $39$, $117$ and $195$ have three different colours, and $2$ and $91$ have different colours.
+All other relations of this kind that hold among the $20$ positions in every pattern follow from these.
+\end{computation}
+
+These are properties of the known families. They are not proved for every proper word of length 545.
+
+\paragraph{Split pairs of a family.} The fixed positions of pattern~4 split no pair, and those of pattern~3 only $\{182,364\}$. In each of the other $21$ patterns they split
+$\{182,364\}$ and exactly one further pair $\{p,546-p\}$, with $p$ as in \hyperref[tab:families]{Table~\ref*{tab:families}}. The $21$ values of $p$ are different odd numbers from $183$ to $263$. So every word in one of these families splits at least
+these two pairs, and any further split pair contains a free position.
+
+\paragraph{How the families are related.} For two patterns, take the positions fixed in both and rename the colours of one so that the number of disagreements is least. This number is a lower bound for the
+number of letters in which a word of one family differs from a word of the other, for every renaming. We do not claim that it is attained. It is $4$ for three pairs of patterns:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Patterns & Families & Positions of the disagreements\\
+\midrule
+1 and 2 & Dilate 85, pairs 267 and 257 & $112$, $215$, $261$, $364$\\
+7 and 19 & Dilate 493, pairs 257 and 267 & $45$, $56$, $263$, $364$\\
+10 and 16 & Dilate 205, pairs 257 and 267 & $15$, $140$, $209$, $364$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every other pair it is at least $213$.
+
+\begin{computation}\label{comp:groups}
+For each of these three pairs there is a locked pattern, with $422$, $422$ and $423$ fixed positions, whose proper completions are exactly the words of the two families. With the other $17$ patterns
+this gives $20$ patterns with the same completions as the $23$. Let $P$ be one of the $20$, with any naming of its colours. A proper word of length 545 that differs from $P$ in at
+most $22$ of the fixed positions of $P$ agrees with $P$ at all of them.
+\end{computation}
+
+So a sequence of proper words of length 545 in which each step changes at most $22$ letters, and which starts in one of the $20$ groups, stays within it. A proper word outside the $23$ families differs from each of the $20$ patterns
+in at least $23$ fixed positions. The programs for \hyperref[comp:groups]{Computation~\ref*{comp:groups}} are not public.
+
+\begin{table}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}\FamilyDescriptions
+\caption{Descriptions of the 23 families. \emph{Split} gives the smaller members of the split pairs that the pattern fixes, the second pair first. \emph{To 131} counts the fixed positions up to $131$. \emph{Closest} is the pattern with the fewest disagreements,
+with their number and, in parentheses, the number of positions fixed in both. \hyperref[tab:family-names]{Table~\ref*{tab:family-names}} has the other counts.}
+\label{tab:families}
+\end{table}
+
+\paragraph{The families one by one.} \hyperref[tab:families]{Table~\ref*{tab:families}} describes each family. For the remark on family~23, fix only the letters of a pattern up to position $158$. For patterns 1 to 22 the six choices for the
+colour of $286$ then suffice to show, by forced letters alone, that no completion extends to 546. For pattern~23 the six choices for the colour of $103$ are needed as well. This check is not public either.
+\hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}} proves more.
+
+\paragraph{The earlier records.} The words of length 536, 537 and 538 in \hyperref[tab:records]{Table~\ref*{tab:records}} do not begin a word of the known families. Each already conflicts with every pattern within its first
+nine letters, for every renaming. They also do not begin any longer word, because each colour is blocked at the next position. One blocking pair for each colour, in the order of first use, is:
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Length & Next & Smaller members of the blocking pairs\\
+\midrule
+536 & 537 & $1$, $2$, $3$, $4$, $6$, $7$\\
+537 & 538 & $1$, $2$, $3$, $4$, $38$, $151$\\
+538 & 539 & $1$, $2$, $4$, $5$, $6$, $145$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The smallest and the largest family.} Dilate~319 (number 23) contains
+\[
+ 801\,642\,996\,280\,401\,078\,937\,190\,400\approx8.0\cdot10^{26}
+\]
+partitions of $[545]$. It is the smallest of the 23 families, with about $0.1\,\%$ of their partitions. It also holds $\KnownOurs$ of the known words, more than any other family,
+which reflects where our searches looked. The largest family, Dilate~277 (number 3), contains about $2.0\cdot10^{29}$ partitions.
+
+\paragraph{Products.} The lower part of \hyperref[fig:patterns]{Figure~\ref*{fig:patterns}} is a compact certificate for a
+large family. It gives each position a list of allowed colours, such that for all $x\le y$ with $x+y\le545$ the lists of $x$, $y$ and
+$x+y$ have no common colour. So any choice from the lists is proper. There are $455$ positions
+with one colour, $88$ with two and two with three.
+
+\begin{computation}\label{comp:box}
+This product \textup{(\repo{research/independent-site-family/box.txt}{box.txt})} contains
+$9\cdot2^{88}\approx2.8\cdot10^{27}$ proper words of length 545, distinct up to the names of the colours.
+\end{computation}
+
+\begin{leantheorem}[\lean{Stronger545}{Stronger545.many\_partitions}]\label{thm:many}
+There are at least $11117\cdot2^{83}\approx1.1\cdot10^{29}$ partitions of $[545]$ into six sum-free sets.
+\end{leantheorem}
+
+\paragraph{Modular and palindromic Schur numbers.} Let $S_{\mathrm{mod}}(k)$ be the largest $n$ such that the nonzero residues modulo $n+1$ have a
+$k$-colouring without a modular sum, and $S_{\mathrm{pd}}(k)$ the largest $n$ such that $[n]$ has a proper $k$-colouring in which no pair about $n+1$ is
+split, except $\{m,2m\}$ when $n+1=3m$. Then $S_{\mathrm{pd}}(k)\le S_{\mathrm{mod}}(k)\le S(k)$. Heule \cite{Heu18} notes that the three numbers are equal for $k\le5$ and that Abbott and Wang \cite{AW77}
+conjectured $S_{\mathrm{mod}}(k)=S(k)$ for all $k$, and asks whether all three are always equal. The exception $\{m,2m\}$ is needed: when $3$ divides $n+1$, no proper colouring of $[n]$ is an exact mirror, because $m+m=2m$. Ya\c{s}ayan \cite{Yas26} uses this to exclude exact mirrors of length $539$. Korsky's lower bound holds for $S_{\mathrm{mod}}(k)$ as well \cite{Kor26}.
+
+For six colours the known lower bounds now differ. The first $269$ letters of the word $W$ of \hyperref[tab:W]{Table~\ref*{tab:W}}, followed by their reflection, give a mirror
+about $539$ without modular sums. So $S_{\mathrm{mod}}(6)\ge S_{\mathrm{pd}}(6)\ge538$, and we know no better bound for these two numbers.
+
+\begin{leantheorem}[\latestlean{ModularRoutes545}{ModularRoutes.classify}, \latestlean{ModularRoutes545}{ModularRoutes.Occurs.split}]\label{thm:mod}
+Let $w$ be a proper word of length 545 in one of the $23$ families. Then $w$ has a modular sum $\{546-p,546-p\}$ about $546$ for which the pair $\{p,546-p\}$ is split, and a modular sum of which one member is $364$. Here $p$ is as follows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the pattern splits a second pair, $p$ is its smaller member, the first number in the column \emph{Split} of \hyperref[tab:families]{Table~\ref*{tab:families}}, and $\{p,364\}$ is a modular sum.
+\item In the family Dilate~277, $p=269$.
+\item In the family Dilate~1, $p=257$ or $p=267$. Both cases occur, and no modular sum is common to all words of this family.
+\end{enumerate}
+\end{leantheorem}
+
+The last two statements are \latestlean{ModularRouteWitnesses545}{routeTable\_exact} and
+\latestlean{ModularRouteWitnesses545}{pattern4\_no\_common\_sum}. So no word of the families is free of modular sums, and none has $\{182,364\}$ as its only split pair. Our earlier check with a SAT solver gave the same two conclusions.
+In the order of $K$ the pair $\{p,546-p\}$ is $\{257,289\}$ or $\{267,279\}$, so every word of the $23$ families splits at least one of these two pairs there.
+If $S_{\mathrm{mod}}(6)=S(6)$, then there is a word of length at least 545 outside the $23$ families.
+
+\paragraph{Comparison with five colours.} Heule counted $2\,447\,113\,088$ proper five-colourings of $[160]$, up to the names of the colours \cite{Heu18}. They have a similar
+structure, which is known more completely.
+
+\begin{computation}\label{comp:five}
+There are $66$ patterns on $[160]$ with $105$ to $108$ fixed positions such that no colouring completes two of them, even after renaming the colours, and
+their proper completions number $2\,447\,113\,088$ in all. Each pattern is part of a different dilate of one pattern on the residues modulo $161$, which has $110$ fixed positions.
+\end{computation}
+
+The sum equals Heule's count. So if that count is right, every proper five-colouring of $[160]$ completes one of the $66$ patterns. Here $66=\varphi(161)/2$, one
+pattern for each pair of units $\pm u$. The sizes of the families lie between $27\,243\,264$ and $74\,206\,720$. At 545 the pattern $K$ plays a
+similar part, with differences. Only $20$ of its $144$ dilates extend to a proper word. The $23$ patterns are not parts of dilates of one larger pattern. By a finite check,
+$K$ and $D_rK$ agree at their common fixed positions, up to the names of the colours, only for $r=\pm1$. So patterns 1 and 2, which contain the same dilate of $K$, would have to agree with each other directly or after a reflection, and they do neither.
+And no count shows that the $23$ families contain every word.
+
+\section{The frontier at 546}\label{sec:frontier}
+
+A proper word of length $n\ge546$ has a proper prefix of length 546. So $S(6)=545$ if no proper
+six-colouring of $[546]$ exists, and otherwise $S(6)\ge546$. This section gives the state of that question in the repository
+\cite{SNR} on 21~December 2026, with \hyperref[thm:small]{Theorem~\ref*{thm:small}} added there on 23~December and the results on $26$ terminal positions below, up to the number $1\,607$, on 25~December, and in E\c{s}er's fork of it at the later commit \texttt{cb4dd66a}, which is not merged into the repository.
+
+\subsection{Bounds}
+
+Let $R_k(3)$ be the least $N$ such that every colouring of the edges of the complete graph
+$K_N$ with $k$ colours has a triangle in one colour. Then $S(k)\le R_k(3)-2$, and
+$R_{k+1}(3)\le(k+1)(R_k(3)-1)+2$ \cite{FS00,ER21,Rad26}. From $R_4(3)\le62$ \cite{FKR04} this gives
+$R_5(3)\le307$, $R_6(3)\le1838$ and
+\[
+  545\le S(6)\le1836,
+\]
+where the upper bound is the published one \cite{ER21}. The bounds $R_4(3)\le62$ and $S(6)\le1836$ are also proved in Lean, without external certificates, in the folder
+\href{https://github.com/mysticflounder/schur-538/tree/14666b32e8bf875ec7f49af844b12f3b3ae9e78a/lean-upper-bound}{\texttt{lean-upper-bound}} of the repository of this paper. Smaller upper bounds depend on improvements of the bound for $R_4(3)$. Tatarevic's preprint
+\cite{Tat26} proves $R_4(3)\le60$ with a large computation, which we have not audited. If it holds, then
+$S(6)\le1776$ \cite[Remark~2.3]{Mas26}. The first version of Tatarevic's preprint had the weaker $R_4(3)\le61$, from which the recursion gives
+$R_5(3)\le302$ and $S(6)\le1806$. The bound
+\[
+  S(k)\le 2k\Bigl\lfloor\frac{r-1}{2}\Bigr\rfloor+1\qquad\text{when }R_{k-1}(3)\le r
+\]
+gives $S(6)\le1801$ in that case. For even $r$ its argument is that of Wan \cite[Lemma~3.1]{Wan97}. The implications that lead to 1776 and to 1801 are proved in
+Lean, in the file \lean{SchurBound}{SchurBound.lean}.
+
+The gap between 545 and 1836 is wide, and the methods behind the two ends are unrelated. The upper bounds come from triangles in edge
+colourings, and none of them uses the arithmetic of 546. The rest of this section is about the lower end.
+
+\subsection{What a word of length 546 must satisfy}
+
+Let $c$ be a proper six-colouring of $[546]$. We call the colour of 546 the \emph{terminal}
+colour. Split pairs are taken about 546, so there are at most 272 of them. By Lemmas~\ref{lem:three} and~\ref{lem:block}:
 \begin{itemize}
-\tightlist
-\item
-  {[}ACP22{]} R. Ageron, P. Casteras, T. Pellerin, Y. Portella, A.
-  Rimmel, J. Tomasik, New lower bounds for Schur and weak Schur numbers,
-  preprint, arXiv:2112.03175v2 (2022).
-\item
-  {[}BBG26{]} N. Bengone, A. Brouk, M. Grinsztajn, T. Helbert, B.
-  Lugherini, A. Rimmel, J. Tomasik, Shifted S-templates and improved
-  lower bounds for Schur numbers, preprint, arXiv:2607.15034v1 (2026).
-\item
-  {[}CZL26{]} Z. Chen, L. Zhu, F. Long, A new lower bound for the sixth
-  Schur number: \(S(6)\ge 537\), preprint, arXiv:2610.31362v1 (2026).
-\item
-  {[}FS00{]} H. Fredricksen, M. M. Sweet, Symmetric sum-free partitions
-  and lower bounds for Schur numbers, Electron. J. Combin. 7 (2000),
-  \#R32. doi:10.37236/1510.
-\item
-  {[}Rad26{]} S. P. Radziszowski, Small Ramsey numbers, Electron. J.
-  Combin., Dynamic Survey DS1, revision 18 (2026). doi:10.37236/21.
-\item
-  {[}Sch16{]} I. Schur, Über die Kongruenz
-  \(x^m+y^m\equiv z^m \pmod p\), Jahresber. Dtsch. Math.-Ver. 25 (1916),
-  114--117.
+\item the pair $\{182,364\}$ is split;
+\item every position below 546 with the terminal colour lies in a split pair.
 \end{itemize}
+In particular a near-mirror needs many split pairs or a rare terminal colour. The following results exclude
+the cases with few split pairs.
 
+\begin{leantheorem}[E\c{s}er, \fork{research/four-mixed-computation/lean/ClassicalSchur/ThreeSplitFour.lean}{ThreeSplit.four\_le\_mixedLabels}]\label{thm:four}
+Every proper six-colouring of $[546]$ has at least four split pairs.
+\end{leantheorem}
+
+This theorem assumes no bound for $S(5)$ and no Ramsey bound. We built it at the commit \texttt{cb4dd66a}: Lean~4.37.0 accepts the proof, and it uses only the three standard axioms of Lean. The proof colours the edges of a cyclic graph on
+$546$ vertices by the letters and bounds the neighbourhoods of a vertex. It builds on lemmas of the author and improves the author's theorem \lean{TwoExceptionBridge}{three\_le\_mixedLabels}, which gives three split pairs.
+
+\begin{leantheorem}[\lean{FourSplitClosure}{five\_le\_mixedLabels\_of\_noFive}]\label{thm:five}
+If $S(5)\le160$, then every proper six-colouring of $[546]$ has at least five split pairs.
+\end{leantheorem}
+
+The hypothesis $S(5)\le160$ is Heule's theorem \cite{Heu18}. Its proof is a very large computer proof that has not
+been replayed in Lean, so it appears there as a hypothesis. The author first reduced the possible sets of four split pairs to 21, and to 18 under
+the extra hypothesis $R_5(3)\le307$. E\c{s}er proved the reduction to 18 from $S(5)\le160$ alone, excluded 15 of the 18 sets, and combined all
+cases in \hyperref[thm:five]{Theorem~\ref*{thm:five}}. The other three sets were excluded by the author. In the same file E\c{s}er proves that $S(6)=545$ follows from $S(5)\le160$ and two
+exclusions, without any Ramsey bound: of words with exactly five split pairs, and of words with 6 to 272 (\lean{FourSplitClosure}{schurNumber\_six\_of\_two\_rows}).
+
+\begin{computation}[E\c{s}er, \fork{research/four-mixed-computation/README.md}{four-mixed-computation}]\label{comp:fourfree}
+No proper six-colouring of $[546]$ has exactly four split pairs. With \hyperref[thm:four]{Theorem~\ref*{thm:four}} this gives at least five split pairs without a bound for $S(5)$.
+\end{computation}
+
+This calculation combines Lean lemmas with searches in C++ and Python, and has no complete proof in Lean. E\c{s}er reports the same output from two compilers. We repeated the searches with E\c{s}er's programs, compiled with GCC. The counts and checksums agree with the published ones, and E\c{s}er's
+second set of programs, which builds the lists of cases in another way, gave the same lists. All these runs use the same graph solver. We have not audited the solver or the reduction to
+the searches, and of the Lean lemmas we built only those behind \hyperref[thm:four]{Theorem~\ref*{thm:four}}.
+
+\begin{computation}[E\c{s}er, \repo{research/five-splits-546/README.md}{five-splits-546}]\label{comp:six}
+Assume $S(5)\le160$ and the reduction in E\c{s}er's \href{https://github.com/Hephaestus-Zero/schur-numbers-research/tree/164eb8b51208766d977239b4d5362db397e995bb/research/schur-546}{full calculation}. Then no proper six-colouring of $[546]$ has exactly
+five split pairs. The calculation excludes $7\,871$ sets of split pairs with $43\,255$ choices for the positions of the terminal colour.
+\end{computation}
+
+The repository contains one worked example. The full calculation is in E\c{s}er's fork of the repository, at commit \texttt{164eb8b5}. A review in the repository repeated the
+numerical part and found no disagreement, but the reduction has not been audited in full. In Lean the result is conditional. The theorem
+\lean{Threshold162Closure}{six\_le\_mixedLabels\_of\_schurNumber} derives at least six split pairs from $S(5)\le161$ and two graph certificates, and these are not
+proved in Lean. The calculations behind these certificates, and the author's earlier calculation of at least four split pairs without a bound for $S(5)$
+(\repo{research/five-split-strengthening/README.md}{five-split-strengthening}), use E\c{s}er's graph checkers and E\c{s}er's argument that every triangle in one colour contains two split steps. \hyperref[tab:cases]{Table~\ref*{tab:cases}} and \hyperref[fig:frontier]{Figure~\ref*{fig:frontier}} summarize the cases.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}llll@{}}
+\toprule
+Split pairs & Status & Assumes & Source\\
+\midrule
+0 to 3 & excluded, Lean & nothing & \hyperref[thm:four]{Theorem~\ref*{thm:four}}, E\c{s}er (0 to 2 also McKenna)\\
+4 & excluded by computation, audit open & nothing & \hyperref[comp:fourfree]{Computation~\ref*{comp:fourfree}}, E\c{s}er\\
+4, outside 18 sets & excluded, Lean & $S(5)\le160$ & McKenna (to 21 sets), E\c{s}er (to 18)\\
+4, one of the 18 sets & excluded, Lean & $S(5)\le160$ & E\c{s}er (15 sets), McKenna (3 sets)\\
+5 & excluded by computation, audit open & $S(5)\le160$ & \hyperref[comp:six]{Computation~\ref*{comp:six}}, E\c{s}er\\
+6 to 272 & open & & \\
+\bottomrule
+\end{tabular}
+\caption{Six-colourings of $[546]$ by the number of split pairs about 546.}
+\label{tab:cases}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{frontier}
+\caption{Top: the possible numbers of split pairs of a six-colouring of $[546]$, and what is known about each. The axis stops at 54;
+the open range continues to 272. Bottom, for comparison: the split pairs of the known words of length 545.}
+\label{fig:frontier}
+\end{figure}
+
+\paragraph{Deficient labels.} A further result of E\c{s}er applies to any number of split pairs. For $1\le d\le90$, call $d$ \emph{deficient} when no two of the positions $d$, $d+182$, $d+364$ lie in matched pairs of the same colour. A deficient $d$ need not come from a split pair,
+since the three positions can lie in matched pairs of three colours.
+
+\begin{computation}[E\c{s}er, \fork{research/twenty-deficiencies/README.md}{twenty-deficiencies}]\label{comp:deficient}
+Let $c$ be a proper six-colouring of $[546]$ in which neither $182$ nor $364$ has the terminal colour. Then at least $22$ of the numbers $1,\dots,90$ are deficient.
+\end{computation}
+
+E\c{s}er derives this in Lean from two finite statements, which were checked by programs outside Lean. We have not built this part or repeated the searches. The case in which $182$ or $364$ has the terminal colour is not covered.
+
+Two further restrictions concern the sets themselves. For $1\le d\le12$, at least five of the six colours occur among $d,2d,\dots,45d$. Otherwise $i\mapsto c(di)$ would be a proper colouring of $[45]$ with four colours, but $S(4)=44$.
+
+\begin{leantheorem}[\lean{DFSTPort/TerminalBridge}{colour\_card\_le\_219}]\label{thm:sets}
+Let $c$ be a proper six-colouring of $[546]$. If $S(5)\le160$, then each colour occurs at most $219$ times, and each colour other than the terminal one at most $218$ times.
+\end{leantheorem}
+
+The bound 218 is the theorem \lean{DFSTPort/TerminalBridge}{colour\_card\_le\_218\_of\_ne\_terminal} in the same file.
+
+A different reduction changes the word instead of counting its split pairs. Give the terminal colour to further positions for as long
+as the word stays proper, and then order the other colours in a similar way.
+
+\begin{leantheorem}[\lean{TerminalClosure546}{normalized}]\label{thm:normal}
+If $[546]$ has a proper six-colouring $c$, then it has one, $d$, with the same colour at 546, in which every position that has the terminal
+colour in $c$ keeps it, in which the terminal colour occurs at least $25$ times, and which has at least $24$ split pairs.
+\end{leantheorem}
+
+This does not say that $c$ itself has 24 split pairs. It says that a search for 546 may restrict itself to words with at least 24. Call a word \emph{normalized} if it
+is the result of this process, with the other colours in a fixed order. In Lean, $S(6)=545$ follows from
+two exclusions of normalized words, without $S(5)$ and without any Ramsey number
+(\lean{TerminalTwo546}{schurNumber\_six\_of\_two}): one for words with at least $26$ positions of the terminal
+colour and at least $25$ split pairs, and one for words with exactly $25$ such positions and at least $24$ split pairs, under the assumption that every
+proper six-colouring of $[546]$ has exactly $25$ terminal positions and satisfies a rigidity condition. The second is now proved.
+
+\begin{leantheorem}[\newlean{TerminalNoSmall546}{no\_maximal\_card\_25}, \newlean{TerminalNoSmall546}{noMaximal25}]\label{thm:small}
+\textup{(a)} No inclusion-maximal sum-free subset of $[546]$ that contains $546$ has exactly $25$ elements.
+\textup{(b)} No normalized proper six-colouring of $[546]$ has exactly $25$ positions of the terminal colour.
+\end{leantheorem}
+
+The proof uses neither the assumption nor the number of split pairs. Both parts come from \texttt{noMaximal25}, which is about one set of 25 integers, in (b) the positions of the terminal colour, and rests on a finite
+certificate that the Lean kernel checks. Lemmas on normalized words, also in Lean, then give (b). A word with $k$ terminal positions has at least $k-1$ split pairs, so with \hyperref[thm:normal]{Theorem~\ref*{thm:normal}} a search for 546 may restrict itself to
+normalized words with at least $26$ terminal positions and at least $25$ split pairs. $S(6)=545$ now follows from the exclusion of these words alone (\newlean{TerminalNoSmall546}{schurNumber\_six\_of\_large}). That exclusion is open.
+
+The next case is a terminal colour with exactly $26$ positions. In a normalized word these form an inclusion-maximal sum-free subset of $[546]$ (\latestlean{TerminalK26Coverage}{saturated\_terminal\_maximal}). Such a set with $26$ elements, one of them $546$, has at least one and at most $14$ elements from $274$ to $545$
+(\latestlean{TerminalHigh546}{high\_of\_maximal}, \latestlean{Upper26Result}{high\_at\_most\_fourteen}), at least $11$ below $273$ (\latestlean{Upper26Result}{low\_at\_least\_eleven}) and at least seven odd elements (\latestlean{Upper26Parity}{odd\_count\_of\_maximal}).
+Sort these sets by the number of elements from $274$ to $545$ and by the numbers of odd elements below and above $273$. The bounds leave $1\,617$ combinations, and Lean
+excludes ten of these (\latest{research/obstruction-closure-matrix/k26-certificates/README.md}{k26-certificates}). The other $1\,607$ remain. In such a set every position outside it is a sum, a difference or a half of members, so the set needs enough members of each kind to reach all positions.
+Counting even and odd positions in the two halves in this way leaves $1\,110$ combinations. A separate argument excludes the $12$ of these that have exactly $19$ odd elements, which leaves $1\,098$. We have proved this bound in Lean too. Finer counts, among them counts by intervals and by residues, leave $992$; these rest on programs outside Lean. The Lean files for $1\,098$ and the programs for $992$ are not public. We do not know whether any of the $992$ occurs, so this case is open too.
+
+\subsection{The known words do not lead to 546}
+
+\begin{leantheorem}[\lean{LockedDistance545}{fixed\_distance}]\label{thm:sixty}
+Let $w$ complete one of the $23$ patterns of \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}}, and let $f$ be a proper six-colouring of $[546]$.
+Then $w$ and $f$ differ in at least $60$ of the fixed positions of the pattern, for every way of matching the names of the colours.
+\end{leantheorem}
+
+\begin{leantheorem}[\lean{EarlyPins545}{InPatterns.prefix\_changes}]\label{thm:hundred}
+In the situation of \hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}}, at least $1$, $2$, $3$, $4$ and $5$ of these differences are at positions up to
+$100$, $178$, $210$, $255$ and $272$.
+\end{leantheorem}
+
+So no word of length 546 agrees with one of the patterns at all of its fixed positions up to 100.
+
+The first result of this kind is E\c{s}er's \cite[Theorem~2]{Ese26}: a proper six-colouring of $[546]$ differs in at least 50 of the first 539 positions
+from the first 539 letters of E\c{s}er's word, and from every proper colouring of $[539]$ that can be reached from them by changes of single letters
+with a proper colouring after each change. \hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}}
+covers all $23$ families, and so every known word. Dilation does not help
+either: a proper dilate of a word in the families is again in the families
+(\lean{UnitImages545}{inPatterns\_unitImage}). Whether 60 can be attained is open.
+
+The distance comes from the blocking pairs. If $f(546)=a$, then in each of the matched pairs of colour $a$ at least one letter has to
+change. In every known word each colour has at least $\KnownBlock$ such pairs, and each change at a locked position forces further ones.
+The Lean proof of \hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}} follows these forced changes.
+
+So the methods that gave 545 do not give 546 by small steps. The same structure has more than $10^{29}$ variants at 545 and none of them is
+within 59 changes of a word of length 546.
+
+\subsection{What is open}\label{sec:open}
+
+\begin{conjecture}\label{conj:545}
+$S(6)=545$.
+\end{conjecture}
+
+The evidence is limited. It consists of the results above and of searches that found nothing, and most of those started from the known families or used their
+structure. In one recent series, each of $3\,168$ runs made its first word from a five-colouring that it found itself, continued from its own words, and was given no known word. Of these runs, $72$ reached length 545 and none went further. The searches themselves saved $80$ different words of length 545, in $16$ of the $23$ families. With the images that the same runs formed afterwards there are $178$, in all $23$ families. All of them lie in the known families.
+The search works with near-mirrors, residues and dilations, and its method was designed after a study of known words of length 545. So it says little about words without such a structure. Its programs and records, from which these counts come, are not public. A second structure at 545, or a word of length 546 far from all known words, is not excluded by anything
+in this paper. By \hyperref[lem:block]{Lemma~\ref*{lem:block}}, \hyperref[conj:545]{Conjecture~\ref*{conj:545}} holds if in every proper six-colouring of $[545]$ each colour
+has a blocking pair at 546, and if it holds then so does this statement. The Lean form of this test for one word
+(\lean{OneStepExtension}{no\_six\_colour\_extension\_545\_iff}) was prompted by E\c{s}er's discussion of extendible colourings and by a research note on counting Schur colourings that E\c{s}er shared with the author. The following questions seem the most useful next steps.
+
+\begin{enumerate}
+\item \emph{Is there a proper word of length 545 outside the 23 families?} Every known word completes one of the 23 patterns. A
+word from a different structure would show that the distance bounds of \hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}} are local. By \hyperref[thm:mask]{Theorem~\ref*{thm:mask}} such a word is one that contains no dilate of $K$.
+By \hyperref[thm:mod]{Theorem~\ref*{thm:mod}}, a word without modular sums would be one. So would a word that begins, up to the names of the colours, with $12132$, $12313$ or $12341$. No word of the families does, and a dilate of such a word with one of these beginnings is proper at most up to $541$, $518$ and $540$, respectively. These lengths are attained (\latestlean{Opening01202}{greatest\_unitImage\_01021} and the two similar theorems in that file).
+\item \emph{Is there a word of length 545 whose only split pair is $\{182,364\}$?} It would give $S_{\mathrm{pd}}(6)\ge545$. By \hyperref[cor:one]{Corollary~\ref*{cor:one}} it would have no modular sum. The word of
+length 536 in \hyperref[tab:records]{Table~\ref*{tab:records}} has this form, and so do 24 of the 273 words of length 44 with four colours. No word of the 23 families has it, by \hyperref[thm:mod]{Theorem~\ref*{thm:mod}}, so such a word would also answer question~1.
+\item \emph{Can the cases with 6 or more split pairs be excluded?} The arguments for at most five pairs treat each possible set of pairs. Their number grows too fast for this to
+continue, so a proof needs an argument that covers many sets at once, for instance through \hyperref[thm:normal]{Theorem~\ref*{thm:normal}}.
+\item \emph{Is there a word of length 546 or more near a mirror about a larger centre?} The rules of \hyperref[sec:rules]{Section~\ref*{sec:rules}} hold for every $M$. A punctured
+mirror without modular sums is known for $M=549$, and it accompanies this paper. With all colours for its two blanks and all $360$ units, its longest proper prefix has length
+$357$. The same measure is $452$ for the punctured mirror of E\c{s}er's word about 546. We know of no word of length 546.
+\end{enumerate}
+
+A search for 546 can use the rules as follows. It needs only words with at least four split pairs, by \hyperref[thm:four]{Theorem~\ref*{thm:four}}. With $S(5)\le160$ the number is five, and six if \hyperref[comp:six]{Computation~\ref*{comp:six}} is also accepted. If the word is normalized, it is at least 25, by \hyperref[thm:small]{Theorem~\ref*{thm:small}}.
+It should give 546 its colour first, since \hyperref[lem:block]{Lemma~\ref*{lem:block}} then splits every pair that contains this colour. A local search that starts from a known word has to change at least 60 letters. And a search should score every
+candidate over all units, for the centre 546 and for other centres.
+
+\section{Consequences for other numbers}\label{sec:cons}
+
+A lower bound for $S(6)$ gives lower bounds for other Schur numbers, for weak Schur numbers and for Ramsey numbers.
+The weak Schur number $WS(k)$ is the largest $n$ such that $[n]$ has a colouring with $k$ colours in which no $x,y$ with $x\ne y$ have the same colour as $x+y$.
+\hyperref[tab:cons]{Table~\ref*{tab:cons}} lists the bounds that follow from 545. All but the one for $S(8)$ are in E\c{s}er's paper \cite[Section~5]{Ese26},
+with the sources. We have not repeated those derivations. The value for $S(8)$ is weaker than the known $S(8)\ge5845$
+\cite[Theorem~3.3]{Mas26}; we list it only to update version~1.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Quantity & Version 1 & From 545 & Computation & Source\\
+\midrule
+$R_6(3)$ & $540$ & $547$ & $545+2$ & \cite{Ese26}\\
+$S(8)$ & $5\,382$ & $5\,452$ & $10\cdot545+2$ & \cite{BBG26}, \hyperref[thm:545]{Theorem~\ref*{thm:545}}\\
+$S(11)$ & $204\,588$ & $207\,248$ & $380\cdot545+148$ & \cite{Ese26}, with \cite{ACP22}\\
+$S(12)$ & -- & $677\,426$ & $1\,242\cdot545+536$ & \cite{Ese26}, with \cite{Mas26}\\
+$S(13)$ & $2\,045\,882$ & $2\,233\,525$ & $4\,095\cdot545+1\,750$ & \cite{Ese26}, with \cite{Mas26}\\
+$WS(7)$ & -- & $2\,182$ & $4\cdot545+2$ & \cite{Ese26}, with \cite{Row20}\\
+$WS(10)$ & -- & $76\,336$ & $140\cdot545+36$ & \cite{Ese26}, with \cite{Mas26}\\
+$WS(12)$ & -- & $828\,994$ & $4\cdot207\,248+2$ & \cite{Ese26}, with \cite{Row20}\\
+$WS(13)$ & -- & $2\,709\,706$ & $4\cdot677\,426+2$ & \cite{Ese26}, with \cite{Row20}\\
+$WS(14)$ & -- & $8\,934\,102$ & $4\cdot2\,233\,525+2$ & \cite{Ese26}, with \cite{Row20}\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds that follow from $S(6)\ge545$. A dash marks a bound that version~1 did not give.}
+\label{tab:cons}
+\end{table}
+
+The bound for $S(8)$ uses the recurrence $S(k+2)\ge10\,S(k)+2$ of \cite[Section~IV]{BBG26}, as in version~1. The bound for $R_6(3)$ is the classical construction:
+give the edge $\{a,b\}$ of the complete graph on $0,1,\dots,545$ the colour of $|a-b|$. A triangle $a<b<d$ in one colour would give
+the sum $(b-a)+(d-b)=d-a$ in one colour.
+
+\section{Checks, data and tools}\label{sec:data}
+
+\paragraph{Checking the words.} With the letters of a word as a string \texttt{W}, the following Python program prints the length, the letters used and the list of
+violations, which is empty for each word in this paper.
+\begin{verbatim}
+w, n = " " + W, len(W)
+bad = [(x, y) for x in range(1, n // 2 + 1) for y in range(x, n - x + 1)
+       if w[x] == w[y] == w[x + y]]
+print(n, sorted(set(W)), bad)
+\end{verbatim}
+The SHA-256 values of the four strings, in the names used here and without a final newline (version~1 gives the value with the newline), are:
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\hyperref[tab:W]{Table~\ref*{tab:W}} & \texttt{\HashW}\\
+\hyperref[tab:E]{Table~\ref*{tab:E}} & \texttt{\HashE}\\
+\hyperref[tab:G]{Table~\ref*{tab:G}} & \texttt{\HashG}\\
+\hyperref[tab:O]{Table~\ref*{tab:O}} & \texttt{\HashO}
+\end{tabular}
+\end{center}
+
+\paragraph{Lean.} The file \texttt{lean/SchurSix538.lean} in the repository of this paper proves that $[538]$ has a proper six-colouring, which means $S(6)\ge538$; see
+\url{https://github.com/mysticflounder/schur-538}. The folder \texttt{lean-upper-bound} there proves $S(6)\le1836$, and $S_{\mathrm{pd}}(k)\le S_{\mathrm{mod}}(k)$ for every $k$. The statements marked \emph{Lean} are in
+\url{https://github.com/mysticflounder/schur-numbers-research} at commit
+\repo{README.md}{4e93a397}; the links in the text go to that commit. \hyperref[thm:small]{Theorem~\ref*{thm:small}} and its links are at the later commit \newlean{TerminalNoSmall546}{91ce06d5}. Theorems~\ref{thm:components}, \ref{thm:mask} and~\ref{thm:mod}, the largest numbers of split pairs and modular sums in \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}}, the results on $26$ terminal positions up to the number $1\,607$, and the three beginnings in question~1 of \hyperref[sec:open]{Section~\ref*{sec:open}} are at commit \latest{README.md}{fc30d5a5}. The Lean proof for the number $1\,098$ is not public. \hyperref[thm:four]{Theorem~\ref*{thm:four}} is in E\c{s}er's fork
+\url{https://github.com/Hephaestus-Zero/schur-numbers-research} at commit \fork{research/four-mixed-computation/README.md}{cb4dd66a}. The lemmas and propositions of \hyperref[sec:rules]{Section~\ref*{sec:rules}} are proved here on paper.
+
+\paragraph{Computations and figures.} The programs that made the figures, and that checked Computations~\ref{comp:recipe} and~\ref{comp:list} and the statement about \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}} that every known word completes a pattern, are
+in the folder \texttt{paper} of the repository of this paper, together with the public words. The program \texttt{known.py} made the counts over all known words, from our databases. The program \texttt{one\_split.py} is the SAT check mentioned after \hyperref[thm:mod]{Theorem~\ref*{thm:mod}}, and \texttt{five.py} that of \hyperref[comp:five]{Computation~\ref*{comp:five}}. The program \texttt{check.py} compares the numbers that the text states about the words with the words and with the stored counts. It also checks Computations~\ref{comp:common} and~\ref{comp:mask}, the finite check in the proof of \hyperref[cor:mask]{Corollary~\ref*{cor:mask}}, the statements on $K$ and patterns 1 and 2 in the comparison with five colours, the numbers $1\,617$ and $1\,607$ of combinations for $26$ terminal positions, and the distances and split pairs in the descriptions of the families. The patterns
+come from the script \repo{research/edit-bound-545/scan.py}{scan.py} of the repository \cite{SNR}. The number of completions in \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}} and \hyperref[comp:box]{Computation~\ref*{comp:box}} are
+results of that repository, and Computations~\ref{comp:six}, \ref{comp:fourfree} and~\ref{comp:deficient} are from E\c{s}er's fork of it. We cite these five from there.
+
+\paragraph{Use of AI tools.} The author directed the work and takes responsibility for the content. AI systems were used throughout. \hyperref[app:ai]{Appendix~\ref*{app:ai}} names the models behind the word of length 538 and
+has the author's statement on them. For this version, Claude (Anthropic; Claude Opus~5.6) wrote the programs, the figures and the text under the direction of the author; Sections A.1 to A.5 are from a draft of 9~December 2026, which Claude Opus~5.5 wrote.
+The author states (21~December 2026) that the models used for the programs, checks, figures and text of this version were also generally available releases,
+reached through public interfaces under the author's own accounts, and that no internal model and no model with reduced safeguards was used.
+The repository \cite{SNR} contains work by several AI systems and by E\c{s}er. The words of Tables~\ref{tab:E} and~\ref{tab:G} were found by AI systems as described in \hyperref[sec:545]{Section~\ref*{sec:545}}.
+
+\appendix
+\renewcommand{\thetheorem}{A\arabic{theorem}}
+\section{The program that found the word of length 538}\label{app:program}
+
+Version~1 gave the word $W$ of \hyperref[tab:W]{Table~\ref*{tab:W}} without an account of the search. This appendix gives that account, for the search as it was in November 2026.
+\hyperref[thm:538]{Theorem~\ref*{thm:538}} does not depend on it. The records of the search are not public. We keep the
+word of the program, \emph{palindrome}. On $[M-1]$, a palindrome about $M$ is what \hyperref[sec:rules]{Section~\ref*{sec:rules}} calls a mirror about $M$.
+
+\input{appendix-program}
+
+\subsection{Models used for the word of length 538}\label{app:ai}
+\input{appendix-ai}
+
+\begin{thebibliography}{GoyR99}\small\raggedright
+\bibitem[ACP22]{ACP22} R. Ageron, P. Casteras, T. Pellerin, Y. Portella, A. Rimmel, J. Tomasik, New lower bounds for Schur and weak Schur numbers, preprint, \href{https://arxiv.org/abs/2112.03175v2}{arXiv:2112.03175v2} (2022).
+\bibitem[AW77]{AW77} H. L. Abbott, E. T. H. Wang, Sum-free sets of integers, Proc. Amer. Math. Soc. 67(1) (1977), 11--16. \href{https://doi.org/10.1090/S0002-9939-1977-0485759-7}{doi:10.1090/S0002-9939-1977-0485759-7}.
+\bibitem[BBG26]{BBG26} N. Bengone, A. Brouk, M. Grinsztajn, T. Helbert, B. Lugherini, A. Rimmel, J. Tomasik, Shifted S-templates and improved lower bounds for Schur numbers, preprint, \href{https://arxiv.org/abs/2607.15034v1}{arXiv:2607.15034v1} (2026).
+\bibitem[CZL26]{CZL26} Z. Chen, L. Zhu, F. Long, A new lower bound for the sixth Schur number: $S(6)\ge537$, preprint, \href{https://arxiv.org/abs/2610.31362v1}{arXiv:2610.31362v1} (2026).
+\bibitem[ER21]{ER21} S. Eliahou, M. P. Revuelta, The Schur degree of additive sets, Discrete Math. 344(5) (2021), 112332. \href{https://doi.org/10.1016/j.disc.2021.112332}{doi:10.1016/j.disc.2021.112332}.
+\bibitem[E\c{s}e26]{Ese26} O. E\c{s}er, A six-colour Schur partition of $\{1,\dots,545\}$, preprint, version~1, 12~December 2026. \url{https://github.com/Hephaestus-Zero/schur-545/tree/v1}.
+\bibitem[FKR04]{FKR04} S. E. Fettes, R. L. Kramer, S. P. Radziszowski, An upper bound of 62 on the classical Ramsey number $R(3,3,3,3)$, Ars Combin. 72 (2004), 41--63.
+\bibitem[FS00]{FS00} H. Fredricksen, M. M. Sweet, Symmetric sum-free partitions and lower bounds for Schur numbers, Electron. J. Combin. 7 (2000), \#R32. \href{https://doi.org/10.37236/1510}{doi:10.37236/1510}.
+\bibitem[Goy26]{Goy26} A. Goyal, Studying swarms, 14~December 2026. \url{https://basecase.vc/notes/studying-swarms/}.
+\bibitem[GoyR]{GoyR} A. Goyal, swarm-studies, repository, commit \texttt{de21cf8c}, files \texttt{problems/schur-6/found/codex63-545.json} and \texttt{bench/logs/codex63/sb-schur-6\_\_solo-codex-6.3\_\_r1.log}. \href{https://github.com/alanagoyal/swarm-studies/tree/de21cf8ccc056f24168707591a05fb674dab3ccf}{\texttt{https://github.com/alanagoyal/swarm-studies}}.
+\bibitem[Heu18]{Heu18} M. J. H. Heule, Schur number five, in: The Thirty-Second AAAI Conference on Artificial Intelligence (AAAI-18) (2018), 6598--6606. \href{https://arxiv.org/abs/1711.08076v1}{arXiv:1711.08076v1}.
+\bibitem[Kor26]{Kor26} S. Korsky, A super-exponential lower bound for Schur numbers, preprint, version~1, 26~December 2026. \href{https://hexagonmath.org/abs/2612.08575v1}{Hexagon:2612.08575v1}.
+\bibitem[Mas26]{Mas26} L. Masbatin, Schur and weak Schur numbers, state of the art, ten new lower bounds, five new templates, and new upper bounds on both, with $WS(k)\le2\lfloor k!\,e\rfloor-2$, preprint (2026). \href{https://doi.org/10.5281/zenodo.24688855}{doi:10.5281/zenodo.24688855}.
+\bibitem[Rad26]{Rad26} S. P. Radziszowski, Small Ramsey numbers, Electron. J. Combin., Dynamic Survey DS1, revision 18 (2026). \href{https://doi.org/10.37236/21}{doi:10.37236/21}.
+\bibitem[RBN24]{RBN24} B. Romera-Paredes, M. Barekatain, A. Novikov, M. Balog, M. P. Kumar, E. Dupont, F. J. R. Ruiz, J. S. Ellenberg, P. Wang, O. Fawzi, P. Kohli, A. Fawzi, Mathematical discoveries from program search with large language models, Nature 625 (2024), 468--475. \href{https://doi.org/10.1038/s41586-023-06924-6}{doi:10.1038/s41586-023-06924-6}.
+\bibitem[Row20]{Row20} F. Rowley, New lower bounds for weak Schur partitions, preprint, \href{https://arxiv.org/abs/2011.11292}{arXiv:2011.11292} (2020).
+\bibitem[Sch16]{Sch16} I. Schur, \"Uber die Kongruenz $x^m+y^m\equiv z^m\pmod p$, Jahresber. Dtsch. Math.-Ver. 25 (1916), 114--117.
+\bibitem[SNR]{SNR} A. McKenna, Schur numbers research, repository, with contributions by O. E\c{s}er, commit \texttt{4e93a397}, 21~December 2026. \url{https://github.com/mysticflounder/schur-numbers-research}.
+\bibitem[Tat26]{Tat26} M. Tatarevic, An upper bound of 60 for the Ramsey number $R(3,3,3,3)$, preprint, \href{https://arxiv.org/abs/2610.36648v2}{arXiv:2610.36648v2} (2026).
+\bibitem[Wan97]{Wan97} H. Wan, Upper bounds for Ramsey numbers $R(3,3,\dots,3)$ and Schur numbers, J. Graph Theory 26(3) (1997), 119--122. \href{https://doi.org/10.1002/(SICI)1097-0118(199711)26:3\%3C119::AID-JGT1\%3E3.0.CO;2-U}{doi:10.1002/(SICI)1097-0118(199711)26:3\textless119::AID-JGT1\textgreater3.0.CO;2-U}.
+\bibitem[Yas26]{Yas26} B. Ya\c{s}ayan, Certified symmetry obstructions, non-modular refutations, and finite almost-Schur local rigidity near $S(6)$, preprint, 11~December 2026. \href{https://doi.org/10.5281/zenodo.25086686}{doi:10.5281/zenodo.25086686}.
+\end{thebibliography}
 \end{document}

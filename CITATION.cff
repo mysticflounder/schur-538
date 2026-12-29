@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper as below."
-title: "The sixth Schur number is at least 538"
+message: "If you use this work, please cite the paper as below. For the bound S(6) ≥ 545, please cite the preprint of Onur Eşer."
+title: "The sixth Schur number is at least 538. Second version, with the improvements to 545 by Eşer and by Goyal, and the frontier at 546"
+version: 2.0.0
 authors:
   - family-names: McKenna
     given-names: Adam
@@ -10,8 +11,8 @@ identifiers:
     value: 10.5281/zenodo.23937655
     description: "All versions (Zenodo concept DOI)"
   - type: doi
-    value: 10.5281/zenodo.23937656
-    description: "Version 1.0.0"
+    value: 10.5281/zenodo.24178815
+    description: "Version 1.2.0, the last release of the first version of the paper"
 repository-code: "https://github.com/mysticflounder/schur-538"
 license: CC-BY-4.0
 keywords:
@@ -21,7 +22,7 @@ keywords:
   - Lean 4
 preferred-citation:
   type: unpublished
-  title: "The sixth Schur number is at least 538"
+  title: "The sixth Schur number is at least 538. Second version, with the improvements to 545 by Eşer and by Goyal, and the frontier at 546"
   authors:
     - family-names: McKenna
       given-names: Adam

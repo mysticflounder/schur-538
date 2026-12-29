@@ -31,3 +31,14 @@ jobs:
           cat axioms.txt
           if grep -q sorryAx axioms.txt; then exit 1; fi
           grep -qF "'SchurWitness538.schur_six_538' depends on axioms: [propext, Quot.sound]" axioms.txt
+
+  words:
+    name: Check the partitions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the partitions of the paper and the numbers stated about them
+        run: python3 -B paper/check.py

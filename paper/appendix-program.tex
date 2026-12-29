@@ -1,0 +1,336 @@
+% converted with pandoc from the draft of 9 December 2026
+\subsection{The shape of the word}\label{the-shape-of-the-word}
+
+Write \(c(x)\) for letter \(x\) of \(W\), and
+\(\mathrm{fold}(x)=\min(x,539-x)\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(c(x)=c(539-x)\) holds for 255 of the 269 pairs \(\{x,539-x\}\) with
+  \(1\le x\le 269\).
+\item
+  The letter 6 occurs only at the positions \(145,\dots,394\), which are
+  the positions with \(\mathrm{fold}(x)\ge 145\). It fills 134 of these
+  250 positions. The positions \(1,\dots,144\) and \(395,\dots,538\)
+  carry only the letters 1 to 5.
+\item
+  The letters 1, 2, 4, 5, 3, 6 occur first at the positions 1, 2, 4, 5,
+  6, 145. The letter 3 occurs only at positions with
+  \(\mathrm{fold}(x)\ge 6\).
+\item
+  Start from the first 487 letters of \(W\), and give each next position
+  \(z\) the letter that makes the fewest new monochromatic triples
+  \(x+y=z\), the smallest such letter on a tie. This rebuilds \(W\)
+  exactly. At 47 of the 51 added positions, only one letter makes no new
+  monochromatic triple.
+\end{enumerate}
+
+So \(W\) is close to a palindrome about 539, with the letter 6 in a
+middle block. The certificate word of \cite{CZL26}, of length 537, has
+the same shape: it is a palindrome about 538, and its sixth letter
+occurs only at the positions 151 to 387. Fredricksen and Sweet obtained
+their bounds from symmetric sum-free partitions \cite{FS00}.
+
+\subsection{Two lemmas}\label{two-lemmas}
+
+A \(k\)-colouring \(c\) of \([1,N]\) is \emph{proper} when there are no
+\(x,y\ge 1\) with \(x+y\le N\) and \(c(x)=c(y)=c(x+y)\); such \(x\),
+\(y\), \(x+y\) form a \emph{monochromatic triple}, in either order of
+\(x\) and \(y\). It is a \emph{palindrome about \(M\)} when
+\(c(x)=c(M-x)\) whenever \(x\) and \(M-x\) both lie in \([1,N]\).
+
+\textbf{Lemma A1 (Schur's lift).} Let \(c\) be a proper \(k\)-colouring
+of \([1,m]\). Give the positions \(1,\dots,m\) the colours of \(c\), the
+positions \(m+1,\dots,2m+1\) a new colour \(k+1\), and the position
+\(2m+1+i\) the colour \(c(i)\) for \(1\le i\le m\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  This is a proper \((k+1)\)-colouring of \([1,3m+1]\).
+\item
+  If \(c\) is a palindrome about \(m+1\), the lifted colouring is a
+  palindrome about \(3m+2\).
+\end{enumerate}
+
+\emph{Proof.} (a) The new colour is on \([m+1,2m+1]\), and
+\(2(m+1)>2m+1\), so it has no monochromatic triple. Take a monochromatic
+triple \(x\le y<z=x+y\) in an old colour. The old colours are on
+\([1,m]\) and on the top block \([2m+2,3m+1]\). The triple does not lie
+inside \([1,m]\), because \(c\) is proper, so \(z\) is in the top block:
+\(z=2m+1+i\). Since \(x\le y\), we have \(x\le(3m+1)/2<2m+2\), so \(x\)
+is in \([1,m]\). Then \(y\ge 2m+2-m\), so \(y\) is in the top block too:
+\(y=2m+1+j\) with \(j<i\). Then \(x=i-j\), and \(c(x)=c(j)=c(i)\), so
+\(x\), \(j\), \(i\) is a monochromatic triple of \(c\), which is not
+possible. (b) For \(x\in[1,m]\), the position \(3m+2-x=2m+1+(m+1-x)\)
+has the colour \(c(m+1-x)=c(x)\). For \(x\in[m+1,2m+1]\), the position
+\(3m+2-x\) is in \([m+1,2m+1]\) too, and both have the new colour.
+\(\square\)
+
+This is Schur's recursion \(S(k+1)\ge 3S(k)+1\) \cite{Sch16}.
+
+On \([1,M-1]\), a palindrome about \(M\) is what
+\hyperref[sec:rules]{Section~\ref*{sec:rules}} calls a mirror about
+\(M\). The program uses three facts from that section. By
+\hyperref[lem:mirror]{Lemma~\ref*{lem:mirror}} a proper palindrome about
+\(N+1\) on \([1,N]\) has no monochromatic solution of \(x+y\equiv z\)
+modulo \(N+1\), and a palindrome without such solutions is proper. By
+\hyperref[lem:three]{Lemma~\ref*{lem:three}} no palindrome about \(N+1\)
+on \([1,N]\) is proper when 3 divides \(N+1\). By
+\hyperref[lem:block]{Lemma~\ref*{lem:block}} none of the \(k\) colours
+of a proper palindrome about \(L+1\) on \([1,L]\) that uses all \(k\)
+can be given to the position \(L+1\).
+
+The first fact is the link between palindromes and symmetric sum-free
+partitions that \cite{FS00} use. So a search over proper palindromes
+about \(N+1\) is a search for partitions of
+\(\mathbb{Z}_{N+1}\setminus\{0\}\) into \(k\) symmetric sum-free sets,
+with one unknown for each pair \(\{x,N+1-x\}\).
+
+\textbf{Lemma A2.} Let \(c\) be a palindrome about \(N+1\) on \([1,N]\),
+and write a solution of \(x+y=z\) with \(x\le y\) and \(z\le N\) through
+its fold values
+\((\mathrm{fold}(x),\mathrm{fold}(y),\mathrm{fold}(z))\), where now
+\(\mathrm{fold}(x)=\min(x,N+1-x)\). All three are equal only when
+\(3\mid N+1\) and \(x=y=(N+1)/3\). When exactly two of them are equal,
+the solution is a monochromatic triple when the two distinct fold values
+have the same colour, and is not one when they have different colours.
+
+\emph{Proof.} If \(\mathrm{fold}(x)=\mathrm{fold}(y)\) with \(x\ne y\),
+then \(y=N+1-x\) and \(z=N+1>N\), which is not possible. So all three
+fold values are equal only when \(x=y\), and then
+\(\mathrm{fold}(2x)=\mathrm{fold}(x)\) forces \(2x=N+1-x\). The colour
+of a position is the colour of its fold value, which gives the second
+statement. \(\square\)
+
+By Lemma A2, when \(3\nmid N+1\), a proper palindrome about \(N+1\) is a
+colouring of the fold values \(1,\dots,\lfloor (N+1)/2\rfloor\) in which
+each solution gives either the constraint ``these two fold values differ
+in colour'' or the constraint ``these three fold values are not all of
+one colour''. For the length 538, two centres next to 539 are ruled out.
+A proper colouring of \([1,538]\) is not a palindrome about 540: the
+positions 180 and \(360=540-180\) lie in \([1,538]\), so
+\(c(360)=c(180)\), and \(180\), \(180\), \(360\) is a monochromatic
+triple. A proper palindrome about 538 on \([1,537]\) that uses all six
+colours does not extend to 538
+(\hyperref[lem:block]{Lemma~\ref*{lem:block}}). The centre 539 of \(W\)
+lies between them.
+
+\subsection{The program search}\label{the-program-search}
+
+\(W\) was found by an iterative program search, run at \(n=538\), whose
+loop follows FunSearch \cite{RBN24}: a pretrained language model is
+paired with an automated evaluator, and the programs are kept on
+islands. Language models wrote programs in Python, and a fixed evaluator
+ran each program and gave it a score. A program had to define a function
+\texttt{search}, with the arguments \(n\) and a CPU budget, that reports
+colourings of \([1,n]\). The evaluator completed each reported colouring
+by the rule of A.1(d) and scored it by \(L+1/(1+t)\), where \(L\) is the
+length of the longest proper prefix of the completed colouring and \(t\)
+is its number of monochromatic triples; a proper colouring of \([1,n]\)
+scores \(n\). In the run that wrote the program below, a program's score
+was the mean over five runs. The loop kept eight islands of programs.
+Each step drew two parents from one island, a program of score \(s\)
+with weight \(e^{(s-s^*)/10}\), where \(s^*\) is the best score of the
+island, and asked a model for a better program.
+
+The prompt of the run that wrote the program below stated the problem
+with \(x=y\) allowed, the record 537 and the scoring rule. It suggested
+depth-first search with good ordering, constraint propagation, restarts
+and randomisation; a symmetry such as giving \(x\) and \(n+1-x\) the
+same colour, which for \(n=538\) is a palindrome about 539; and rules
+that restrict which colours may appear at which positions. It stated
+that a palindrome about 538 cannot reach 538, which follows from
+\hyperref[lem:block]{Lemma~\ref*{lem:block}} because a palindrome of
+length 537 uses all six colours \cite{Heu18}, and that the symmetry
+\(c(a)=c(539-a)\) is not ruled out by this argument. It also listed
+starts of length 120 of known colourings for which a SAT solver had
+reported no completion to 538, without checked proofs, and four of the
+eight islands took only programs whose output stayed far from these
+starts.
+
+The program that found \(W\) is number 1076 in the logs of the search.
+It holds no colouring data and no fixed random seed. Some of its later
+runs used a copy that stops at 0.70 of its budget; up to that point the
+two are the same, and \(W\) was found by this copy. Its stages, with
+their time limits in a run with a budget of 30 CPU seconds, are these.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time limit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it computes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lemmas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lift and palindromic growth, \(k=2,3,4,5\) & 0.15, 0.3, 0.9, 6.6 s &
+from the word 1, palindromes of length up to 4, 13, 43, 160 & A1,
+\ref{lem:mirror}, \ref{lem:three}, A2 \\
+Lift to six colours & -- & \(m+(m+1)+m\) letters & A1 \\
+Palindromic growth, \(k=6\) & 12 s & palindromes about \(L+1\), \(L\)
+growing up to \(n\) & \ref{lem:mirror}, \ref{lem:three},
+\ref{lem:block}, A2 \\
+Ordinary growth & 19.5 s & local search on \([1,L]\), \(L\) growing by
+one & -- \\
+Final search & 21 s & depth-first search from a cut 3 to 80 letters
+before the end of the best proper prefix & -- \\
+\end{longtable}
+}
+
+\subsection{How the lemmas enter program
+1076}\label{how-the-lemmas-enter-program-1076}
+
+The names in parentheses are the names of the functions in the program.
+
+\emph{The lifts (main flow; Lemma A1).} The program starts from the
+one-letter word 1. For \(k=2,\dots,6\) it lifts the current word of
+length \(m\) to \(m+(m+1)+m\) letters, with the new colour \(k\) in the
+middle block. By Lemma A1(a) each lift is proper. The word 1 is a
+palindrome about 2. A palindromic stage returns either its seed, which
+is a lift, or a word that \texttt{sym\_solve} built as a palindrome
+about its length plus one. So, by induction over the stages with Lemma
+A1(b), each lift is a palindrome about \(3m+2\), each palindromic stage
+starts from a palindrome, and each word it returns is a palindrome about
+its length plus one. The last lift fixes the frame of the six-colour
+word: the colour 6 fills \([m+1,2m+1]\), and with \(m=144\) it starts at
+145, as in \(W\) (A.1(b)).
+
+\emph{The targets (main flow;
+\hyperref[lem:three]{Lemma~\ref*{lem:three}}).} After the lift to \(k\)
+colours, the palindromic stage grows the word towards 4, 13, 43 or 160.
+The targets 4, 13 and 160 are \(S(2)\), \(S(3)\) and \(S(5)\)
+\cite{Heu18}, and \(3\nmid 161\). The target 43 is the largest
+\(L\le S(4)=44\) \cite{Heu18} with \(3\nmid L+1\): by
+\hyperref[lem:three]{Lemma~\ref*{lem:three}} no proper palindrome of
+length 44 about 45 exists, because \(3\mid 45\).
+
+\emph{The choice of lengths (\texttt{sym\_grow};
+\hyperref[lem:three]{Lemma~\ref*{lem:three}} and
+\hyperref[lem:block]{Lemma~\ref*{lem:block}}).} The palindromic stages
+try lengths \(L\) that grow by a step that doubles after a success, up
+to 16, and halves after a failure. A length \(L\) with \(3\mid L+1\) is
+skipped, because by \hyperref[lem:three]{Lemma~\ref*{lem:three}} no
+proper palindrome about \(L+1\) exists. The length \(L=n-1\) is replaced
+by \(n\), because by \hyperref[lem:block]{Lemma~\ref*{lem:block}} a
+palindrome about \(n\) on \([1,n-1]\) that uses all six colours does not
+extend to \(n\). At \(n=538\) neither lemma rules out a length that is
+tried. At \(n=539\) the replacement gives \(L=539\), which the program
+does not check again, and \(3\mid 540\). So by
+\hyperref[lem:three]{Lemma~\ref*{lem:three}} each try at 539 fails at
+once, and the longest palindrome this stage can return has length 537.
+
+\emph{One length (\texttt{sym\_solve};
+\hyperref[lem:mirror]{Lemma~\ref*{lem:mirror}} and Lemma A2).} For a
+length \(L\), the program keeps one variable for each fold value
+\(1,\dots,\lfloor (L+1)/2\rfloor\), and builds the word as the left half
+followed by its reverse, with the middle letter written once when \(L\)
+is odd. By \hyperref[lem:mirror]{Lemma~\ref*{lem:mirror}} this is a
+search for a partition of \(\mathbb{Z}_{L+1}\setminus\{0\}\) into
+symmetric sum-free sets, with about half as many unknowns as positions.
+By Lemma A2 each solution of \(x+y=z\) with \(z\le L\) becomes a
+constraint on two or three fold values: ``these two differ in colour''
+or ``these three are not all of one colour''. A constraint on a single
+fold value occurs only when \(3\mid L+1\); the program then returns at
+once. At \(n=538\) no length that \texttt{sym\_grow} passes has this
+form, so a failure there is a timeout; at \(n=539\) the length 539 has
+it. The constraints are solved by a min-conflicts tabu search whose
+constraint weights grow while no move lowers the weighted cost. The
+solution for one length seeds the search for the next, so the centre
+\(L+1\) moves outward.
+
+\emph{The reports (\texttt{publish};
+\hyperref[lem:block]{Lemma~\ref*{lem:block}} and A.1(d)).} Each
+palindrome of the six-colour stage is completed to length \(n\) by the
+evaluator's rule of A.1(d) and reported. A palindrome about \(L+1\) on
+\([1,L]\) that uses all six colours leaves no colour free at \(L+1\)
+(\hyperref[lem:block]{Lemma~\ref*{lem:block}}), so its completion has a
+monochromatic triple there, and its score has integer part \(L\). The
+scores 433, 441, 457, 474 and 490 of the run in A.5 are therefore the
+lengths of the lift (433) and of the palindromes found (441 to 490).
+
+\emph{Ordinary growth and final search (\texttt{grow}, \texttt{fc\_dfs};
+no lemma).} These stages use no symmetry. The ordinary stage takes the
+longest proper prefix of the best report and adds positions one at a
+time. When a monochromatic triple appears, it may change any position,
+not only the new one, by a weighted tabu search with a bounded exact
+repair of small sets of monochromatic triples.
+\hyperref[lem:block]{Lemma~\ref*{lem:block}} acts at its start: when
+that prefix is a palindrome about \(L+1\) that uses all six colours, no
+letter fits at \(L+1\), so the stage must change earlier letters (A.5,
+item 3). The final search frees the letters from a cut 3 to 80 positions
+before the end of the best proper prefix and runs a depth-first search
+with forward checking. Before it reports a word, each stage completes it
+by the rule of A.1(d).
+
+\subsection{\texorpdfstring{The run that found
+\(W\)}{The run that found W}}\label{the-run-that-found-w}
+
+The record of the run holds \(W\), its budget of 30 CPU seconds, its
+best scores with their CPU times, and bookkeeping such as the program
+hash, the date and the host. Without their fractional parts, the scores
+are 433 at 6.672 s, 441 at 6.698 s, 457 at 6.721 s, 474 at 6.895 s, 490
+at 6.94 s and 538 at 13.051 s. No intermediate word was kept, so the
+following is a reading of that record with the lemmas and the program,
+not a replay.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(433=3\cdot 144+1\). The five-colour stage ended at its time limit
+  with a palindrome of length 144, not 160, and Lemma A1 lifted it. This
+  agrees with the first use of the letter 6 at 145 (A.1(b) and (c)).
+\item
+  The report with score 490 is a palindrome about 491, which
+  \hyperref[lem:three]{Lemma~\ref*{lem:three}} does not rule out, since
+  \(3\nmid 491\).
+\item
+  The palindrome about 491 uses all six colours, since its length 490
+  exceeds \(S(5)=160\) \cite{Heu18}, so by
+  \hyperref[lem:block]{Lemma~\ref*{lem:block}} none of the six colours
+  fits at 491. The ordinary stage, which started at 12 s, therefore had
+  to change earlier letters. \(W\) agrees with the mirror about 491 on
+  only 80 of the 245 pairs \(\{x,491-x\}\), so at least 165 letters
+  changed, and \(W\) is close to a palindrome about 539 instead
+  (A.1(a)).
+\item
+  By A.1(d), the first 487 letters of \(W\) determine the rest under the
+  completion rule. If the program ran as written, the 538 report is the
+  completion of the first proper word of 491 letters that the ordinary
+  stage reached, about 1 s after it started.
+\end{enumerate}
+
+Apart from its five runs in the search itself, program 1076 and its copy
+have 20,742 recorded runs (708,970 CPU seconds): 11,725 runs at
+\(n=538\) with budgets from 15 to 240 CPU seconds, and 9,017 runs of the
+copy at \(n=539\) with a budget of 60 CPU seconds. At \(n=539\) the
+palindromic stage stops at length 537 at most, since it skips 538
+(\hyperref[lem:block]{Lemma~\ref*{lem:block}}) and \(3\mid 540\). These
+runs found four distinct proper words of length 538, three of them at
+\(n=539\). The first score of a run gives the length \(m\) of its
+five-colour palindrome: the first report is the lift, a palindrome about
+\(3m+2\) of length \(3m+1\) that uses all six colours when \(m>S(4)\),
+so by \hyperref[lem:block]{Lemma~\ref*{lem:block}} its completion has a
+monochromatic triple at \(3m+2\), and the score has integer part
+\(3m+1\). Every run that reached a proper word of length at least 537
+had \(m=144\) (6 of the 8,205 runs with \(m=144\)), and none of the
+12,537 runs with \(m=160\) did. Whether the shorter five-colour frame is
+needed for such a word, and why, is not known.
+
+Not known either: the path from the palindrome about 491 to \(W\); why
+the ordinary stage moved to the centre 539, to which the prompt had
+pointed; and whether a direct search for proper palindromes about 539
+finds such a word.

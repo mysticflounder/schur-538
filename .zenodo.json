@@ -1,13 +1,13 @@
 {
   "upload_type": "publication",
   "publication_type": "preprint",
-  "title": "The sixth Schur number is at least 538",
+  "title": "The sixth Schur number is at least 538. Second version, with the improvements to 545 by Eşer and by Goyal, and the frontier at 546",
   "creators": [
     {
       "name": "McKenna, Adam"
     }
   ],
-  "description": "We give an explicit partition of {1, ..., 538} into six sum-free sets. This shows S(6) ≥ 538 and improves the bound S(6) ≥ 537 of Chen, Zhu and Long. It also gives R_6(3) ≥ 540 for the Ramsey number of the triangle in six colours, and known recursive constructions give S(8) ≥ 5382, S(11) ≥ 204588 and S(13) ≥ 2045882. The partition of {1, ..., 538} is checked directly and in Lean 4. The paper is paper/schur-six-538.pdf in this archive.",
+  "description": "The Schur number S(6) is the largest n for which {1, ..., n} splits into six sum-free sets. The first version of this paper proved S(6) ≥ 538. In December 2026 Onur Eşer proved S(6) ≥ 545, and a partition of the same length appeared in an experiment published by Alana Goyal. This version keeps the partition of {1, ..., 538}, presents and checks both partitions of {1, ..., 545}, and explains how the length 545 is reached, by a short list of rules, each with a proof. It then describes the 3581986 partitions of {1, ..., 545} that we know and the 23 families into which they fall, shows that one pattern of 420 positions recognizes all of these families, gives lower bounds for the modular and the palindromic variant of S(6), compares 545 with the five-colourings of {1, ..., 160}, and sets out what is known about 546. Whether {1, ..., 546} has such a partition is open: 545 ≤ S(6) ≤ 1836. The partition of {1, ..., 538} is also checked in Lean 4, and the folder lean-upper-bound has a Lean proof of S(6) ≤ 1836. The paper is paper/schur-six-538.pdf in this archive.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
