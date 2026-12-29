@@ -78,6 +78,11 @@ We write $[n]=\{1,\dots,n\}$ and speak of colours. A colouring $c$ of $[n]$ is
 says that $[n]$ has a proper colouring with six colours. We also call such a colouring a
 \emph{word} of length $n$, and $c(x)$ its letter at $x$.
 
+Four terms are needed for \hyperref[tab:records]{Table~\ref*{tab:records}}; \hyperref[def:rules]{Definition~\ref*{def:rules}} repeats them formally. Let $c$ be a word of length $M-1$.
+A pair $\{x,M-x\}$ is \emph{split} when its two members have different colours. A \emph{modular sum} consists of $x$, $y$ and the remainder of $x+y$ on division by $M$, when this remainder is not $0$ and all three have one colour.
+A \emph{unit} modulo $M$ is a number $u$ from $1$ to $M-1$ without a common factor with $M$. The \emph{dilate} of $c$ by $u$ is the colouring that gives position $i$ the colour that $c$ gives to the remainder of $ui$ on division by $M$.
+So a dilate has the same letters in another order. For $M=7$ and $u=2$, for example, the word $c(1)c(2)c(3)c(4)c(5)c(6)$ becomes $c(2)c(4)c(6)c(1)c(3)c(5)$. A dilate of a proper colouring need not be proper.
+
 \begin{table}[ht]
 \centering\small
 \setlength{\tabcolsep}{5pt}\begin{tabular}{@{}clllcccc@{}}
@@ -92,7 +97,7 @@ $S(6)\ge$ & Authors & Date & Source & $M$ & Split pairs & Modular sums & Proper 
 \bottomrule
 \end{tabular}
 \caption{Lower bounds for $S(6)$ since 2000. The last four columns describe one published
-word for each bound; \hyperref[sec:rules]{Section~\ref*{sec:rules}} defines them. In each case $M$ is one more than the length.}
+word for each bound; the introduction explains the terms. In each case $M$ is one more than the length. The last column counts the units $u$ for which the dilate by $u$ is proper, out of all units modulo $M$.}
 \label{tab:records}
 \end{table}
 
@@ -204,7 +209,7 @@ multiplication by a unit modulo 546 and a renaming of the colours, they differ i
 renaming bring them closer. \hyperref[sec:landscape]{Section~\ref*{sec:landscape}} documents 23 families of words of length 545, which contain all the words of this length that we know. They are related
 through one pattern, which gives a colour to $420$ of the $545$ positions. For every word of the 23 families there is a unit modulo 546 such that, after multiplication by it and a renaming of the colours,
 the word has the colours of the pattern at all $420$ positions. So two such words, each multiplied by its own unit and renamed, can differ only at the other $125$ positions. Words of one family have the same unit. They also
-agree with each other, before any multiplication and up to the names of the colours, at $423$ to $449$ positions, depending on the family. E\c{s}er's word and Goyal's word belong to two different families.
+agree with each other, before any multiplication and up to the names of the colours, at all fixed positions of the pattern of their family, of which there are $423$ to $449$. E\c{s}er's word and Goyal's word belong to two different families.
 
 \section{The rules}\label{sec:rules}
 
@@ -213,12 +218,12 @@ nonzero residues modulo $M$. For a residue $t\ne 0$, let $\rep{t}$ be its repres
 $[M-1]$. For the known words, $M$ is one more than the length: $M=546$ for the words of
 length 545.
 
-\begin{definition}
+\begin{definition}\label{def:rules}
 A pair $\{x,M-x\}$ with $x\ne M-x$ is \emph{split} when $c(x)\ne c(M-x)$, and
 \emph{matched} otherwise. The colouring is a \emph{mirror} about $M$ when no pair is split. A \emph{modular sum} is an unordered pair
 $\{x,y\}$ of nonzero residues, $x=y$ allowed, with $x+y\not\equiv 0$ and
-$c(x)=c(y)=c(x+y)$. For a unit $u$ modulo $M$, the \emph{dilate} $D_uc$ is the colouring
-$i\mapsto c(ui)$.
+$c(x)=c(y)=c(x+y)$. A \emph{unit} modulo $M$ is a residue $u$ with $\gcd(u,M)=1$. For a unit $u$, the \emph{dilate} of $c$ by $u$, written $D_uc$, is the colouring
+$i\mapsto c(ui)$, where $ui$ is taken modulo $M$. This is a colouring of all nonzero residues, because $ui\not\equiv0$ when $i\not\equiv0$.
 \end{definition}
 
 A dilate only relabels the residues, so it has the same number of split pairs and the same number of
