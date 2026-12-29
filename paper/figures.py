@@ -16,7 +16,7 @@ import numpy as np
 from matplotlib import font_manager
 from matplotlib.collections import PatchCollection
 from matplotlib.colors import LogNorm, LinearSegmentedColormap
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Arc, FancyArrowPatch, Rectangle
 from scipy.optimize import linear_sum_assignment
 
 from tables import common_pattern, family_names
@@ -150,6 +150,110 @@ def cells(ax, c, m, half, height, numbers=False, gap=0.0):
         alpha = 1
         ax.add_collection(PatchCollection(boxes, facecolor=HUES[a - 1], edgecolor="none", alpha=alpha))
     return split
+
+
+def definitions():
+    """The terms of the definition on one word of length 9 (M = 10): pairs, mirror, modular sum, dilate."""
+    m, u = 10, 3
+    c, mirror = (0, 1, 2, 2, 1, 3, 3, 2, 2, 3), (0, 1, 2, 2, 1, 3, 1, 2, 2, 1)
+    d = dilate(c, u, m)
+    assert splits(c, m) == [1, 4] and modular_sums(c, m) == [(6, 9)] and proper_prefix(c) == 9
+    assert splits(mirror, m) == [] == modular_sums(mirror, m) and proper_prefix(mirror) == 9
+    assert [i for i in range(1, m) if c[i] != mirror[i]] == [6, 9]
+    assert (u * 2 % m, u * 3 % m, u * 5 % m) == (6, 9, 5) and d[2] == d[3] == d[5] == 3 and proper_prefix(d) == 4
+    tall = 7.2
+    fig = plt.figure(figsize=(WIDTH, tall))
+
+    def axes(left, down, width, x0, x1):
+        """Axes from `down` inches below the top edge up to it, with the same scale in both directions."""
+        ax = fig.add_axes([left, 1 - down / tall, width, down / tall])
+        height = (x1 - x0) * down / (WIDTH * width)
+        ax.set_xlim(x0, x1)
+        ax.set_ylim(0, height)
+        ax.axis("off")
+        return ax
+
+    def cell(ax, x, y, a, h=.8, pale=False, edge=None):
+        ax.add_patch(Rectangle((x - .44, y), .88, h, fc=HUES[a - 1], ec="none", alpha=.35 if pale else 1))
+        if edge:
+            ax.add_patch(Rectangle((x - .44, y), .88, h, fill=False, ec=INK, lw=1.5, zorder=4))
+        ax.text(x, y + h / 2, a, ha="center", va="center", fontsize=9, zorder=5,
+                color=PAPER if a == 1 and not pale else INK)
+
+    def title(down, letter, text, x=.012):
+        y = 1 - down / tall
+        fig.text(x, y, f"({letter})", fontweight="bold", fontsize=9.5, va="center")
+        fig.text(x + .038, y, text, fontsize=9.5, va="center")
+
+    # (a) and (b): the pairs {x, 10 - x} as arcs
+    for left, word, letter, text in ((.0, c, "a", "Split and matched pairs"), (.51, mirror, "b", "A mirror: every pair is matched")):
+        title(.12, letter, text, left + .012)
+        ax = axes(left, 1.60, .49, -.05, 10.05)
+        for i in range(1, m):
+            cell(ax, i, .95, word[i])
+            ax.text(i, .72, i, ha="center", va="center", fontsize=8, color=SOFT)
+        for x in range(1, 5):
+            split = word[x] != word[m - x]
+            ax.add_patch(Arc((5, 1.8), 2 * (5 - x), 1.32 * (5 - x) ** .62, theta1=0, theta2=180, lw=1.5,
+                             color=INK if split else HUES[word[x] - 1], ls=(0, (3.2, 2)) if split else "-"))
+        ax.text(5, .22, "split: {1, 9} and {4, 6} (dashed)    matched: {2, 8} and {3, 7}" if left == 0
+                else "the word of (a) with 6 and 9 recoloured", ha="center", va="center", fontsize=8)
+
+    # (c): the residues written twice; the sum of 6 and 9 passes 10
+    title(1.92, "c", "A modular sum: 6 + 9 = 15, and 15 leaves the remainder 5 on division by 10")
+    ax = axes(0, 3.30, 1, -.35, 20.35)
+    for i in range(1, 2 * m):
+        if i == m:
+            ax.plot([m, m], [.62, 2.35], color=SOFT, lw=.8, ls=(0, (4, 3)))
+            ax.text(m, .42, "10", ha="center", va="center", fontsize=8, color=SOFT)
+            continue
+        cell(ax, i, 1.0, c[i % m], pale=i > m, edge=i in (5, 6, 9, 15))
+        ax.text(i, .74, i, ha="center", va="center", fontsize=8, color=INK if i in (5, 6, 9, 15) else SOFT)
+    ax.add_patch(FancyArrowPatch((6, 1.86), (15, 1.86), connectionstyle="arc3,rad=-.2", arrowstyle="-|>",
+                                 mutation_scale=9, lw=1.2, color=INK, shrinkA=1, shrinkB=1))
+    ax.text(10.5, 2.98, "+ 9", ha="center", va="center", fontsize=9)
+    ax.add_patch(FancyArrowPatch((15, .58), (5, .58), connectionstyle="arc3,rad=-.09", arrowstyle="-|>",
+                                 mutation_scale=9, lw=1, color=SOFT, ls=(0, (3, 2)), shrinkA=1, shrinkB=1))
+    ax.text(10, -.02, "same remainder", ha="center", va="center", fontsize=8, color=SOFT,
+            bbox=dict(fc=PAPER, ec="none", pad=1.5), zorder=4)
+    ax.text(4.95, 2.45, "the word: positions 1 to 9", ha="center", va="center", fontsize=8)
+    ax.text(16.4, 2.45, "the same colours, 10 further on", ha="center", va="center", fontsize=8)
+
+    # (d): the dilate by 3
+    title(3.66, "d", "A dilate, u = 3: position i of the new word takes the colour at the remainder of 3i")
+    ax = axes(0, 6.17, 1, -3.1, 11.75)
+    top, low = 4.05, 1.75
+    ax.text(.2, top + .4, "the word c", ha="right", va="center", fontsize=9)
+    ax.text(.2, low + .4, "its dilate by 3", ha="right", va="center", fontsize=9)
+    for y, text in ((low - .28, "position i"), (low - .70, "3i"), (low - 1.12, "remainder of 3i")):
+        ax.text(.2, y, text, ha="right", va="center", fontsize=8, color=SOFT)
+    for i in range(1, m):
+        r = u * i % m
+        key = r in (5, 6, 9)
+        cell(ax, i, top, c[i], edge=i in (5, 6, 9))
+        cell(ax, i, low, d[i], edge=key)
+        ax.text(i, top + 1.05, i, ha="center", va="center", fontsize=8, color=INK if i in (5, 6, 9) else SOFT)
+        for y, value in ((low - .28, i), (low - .70, u * i), (low - 1.12, r)):
+            ax.text(i, y, value, ha="center", va="center", fontsize=8, color=INK if key else SOFT)
+        ax.add_patch(FancyArrowPatch((r, top - .03), (i, low + .83), arrowstyle="-|>", mutation_scale=8,
+                                     lw=2 if key else .9, color=HUES[c[r] - 1], alpha=1 if key else .55,
+                                     shrinkA=0, shrinkB=0, zorder=3 if key else 2))
+    ax.text(9.75, top + .4, "6 + 9 passes 10:\nc is proper", ha="left", va="center", fontsize=8)
+    ax.text(9.75, low + .4, "2 + 3 = 5:\nnot proper", ha="left", va="center", fontsize=8)
+
+    # (e): the dilates by all four units; the outlined positions carry the modular sum of c
+    title(6.12, "e", "All dilates of c: two of the four are proper")
+    for k, (v, verdict) in enumerate(((1, "proper"), (3, "2 + 3 = 5"), (7, "proper"), (9, "1 + 4 = 5"))):
+        w = dilate(c, v, m)
+        inverse = pow(v, -1, m)
+        assert (proper_prefix(w) == 9) == (verdict == "proper")
+        ax = axes(.5 * (k % 2), 6.66 + .5 * (k // 2), .5, -1.9, 12.6)
+        ax.text(.25, .8, f"u = {v}", ha="right", va="center", fontsize=8.5)
+        for i in range(1, m):
+            cell(ax, i, .4, w[i], edge=i in {x * inverse % m for x in (5, 6, 9)})
+            ax.text(i, .1, i, ha="center", va="center", fontsize=7, color=SOFT)
+        ax.text(9.75, .8, verdict, ha="left", va="center", fontsize=8.5)
+    save(fig, "definitions")
 
 
 def folded():
@@ -470,7 +574,7 @@ def frontier():
     save(fig, "frontier")
 
 
-FIGURES = [records, folded, nested, dilation, landscape, patterns, common, families, frontier]
+FIGURES = [records, definitions, folded, nested, dilation, landscape, patterns, common, families, frontier]
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
