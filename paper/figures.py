@@ -201,7 +201,7 @@ def definitions():
                 else "the word of (a) with 6 and 9 recoloured", ha="center", va="center", fontsize=8)
 
     # (c): the residues written twice; the sum of 6 and 9 passes 10
-    title(1.92, "c", "A modular sum: 6 + 9 = 15, and 15 leaves the remainder 5 on division by 10")
+    title(1.92, "c", "A modular sum: 6 + 9 = 15 is past the end of the word, but modulo 10 it is 5")
     ax = axes(0, 3.30, 1, -.35, 20.35)
     for i in range(1, 2 * m):
         if i == m:
@@ -215,10 +215,10 @@ def definitions():
     ax.text(10.5, 2.98, "+ 9", ha="center", va="center", fontsize=9)
     ax.add_patch(FancyArrowPatch((15, .58), (5, .58), connectionstyle="arc3,rad=-.09", arrowstyle="-|>",
                                  mutation_scale=9, lw=1, color=SOFT, ls=(0, (3, 2)), shrinkA=1, shrinkB=1))
-    ax.text(10, -.02, "same remainder", ha="center", va="center", fontsize=8, color=SOFT,
+    ax.text(10, -.02, "15 is 5 modulo 10", ha="center", va="center", fontsize=8, color=SOFT,
             bbox=dict(fc=PAPER, ec="none", pad=1.5), zorder=4)
     ax.text(4.95, 2.45, "the word: positions 1 to 9", ha="center", va="center", fontsize=8)
-    ax.text(16.4, 2.45, "the same colours, 10 further on", ha="center", va="center", fontsize=8)
+    ax.text(16.4, 2.45, "the word repeated, shifted by 10", ha="center", va="center", fontsize=8)
 
     # (d): the dilate by 3
     title(3.66, "d", "A dilate, u = 3: position i of the new word takes the colour at the remainder of 3i")
