@@ -20,7 +20,7 @@ from matplotlib.patches import Arc, FancyArrowPatch, Rectangle
 from scipy.optimize import linear_sum_assignment
 
 from tables import common_pattern, family_names
-from words import DATA, HERE, canonical, dilate, load, modular_sums, proper_prefix, splits
+from words import DATA, HERE, canonical, dilate, load, modular_sums, proper_prefix, splits, violations
 
 INK, SOFT, FAINT, PAPER = "#191919", "#666666", "#d9d9d9", "#ffffff"
 HUES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
@@ -152,16 +152,8 @@ def cells(ax, c, m, half, height, numbers=False, gap=0.0):
     return split
 
 
-def definitions():
-    """The terms of the definition on one word of length 9 (M = 10): pairs, mirror, modular sum, dilate."""
-    m, u = 10, 3
-    c, mirror = (0, 1, 2, 2, 1, 3, 3, 2, 2, 3), (0, 1, 2, 2, 1, 3, 1, 2, 2, 1)
-    d = dilate(c, u, m)
-    assert splits(c, m) == [1, 4] and modular_sums(c, m) == [(6, 9)] and proper_prefix(c) == 9
-    assert splits(mirror, m) == [] == modular_sums(mirror, m) and proper_prefix(mirror) == 9
-    assert [i for i in range(1, m) if c[i] != mirror[i]] == [6, 9]
-    assert (u * 2 % m, u * 3 % m, u * 5 % m) == (6, 9, 5) and d[2] == d[3] == d[5] == 3 and proper_prefix(d) == 4
-    tall = 7.2
+def page(tall):
+    """A figure of panels that are placed in inches from the top edge, with its drawing helpers."""
     fig = plt.figure(figsize=(WIDTH, tall))
 
     def axes(left, down, width, x0, x1):
@@ -185,6 +177,21 @@ def definitions():
         y = 1 - down / tall
         fig.text(x, y, f"({letter})", fontweight="bold", fontsize=9.5, va="center")
         fig.text(x + .038, y, text, fontsize=9.5, va="center")
+
+    return fig, axes, cell, title
+
+
+def definitions():
+    """The terms of the definition on one word of length 9 (M = 10): pairs, mirror, modular sum, dilate."""
+    m, u = 10, 3
+    c, mirror = (0, 1, 2, 2, 1, 3, 3, 2, 2, 3), (0, 1, 2, 2, 1, 3, 1, 2, 2, 1)
+    d = dilate(c, u, m)
+    assert splits(c, m) == [1, 4] and modular_sums(c, m) == [(6, 9)] and proper_prefix(c) == 9
+    assert splits(mirror, m) == [] == modular_sums(mirror, m) and proper_prefix(mirror) == 9
+    assert [i for i in range(1, m) if c[i] != mirror[i]] == [6, 9]
+    assert (u * 2 % m, u * 3 % m, u * 5 % m) == (6, 9, 5) and d[2] == d[3] == d[5] == 3 and proper_prefix(d) == 4
+    tall = 7.2
+    fig, axes, cell, title = page(tall)
 
     # (a) and (b): the pairs {x, 10 - x} as arcs
     for left, word, letter, text in ((.0, c, "a", "Split and matched pairs"), (.51, mirror, "b", "A mirror: every pair is matched")):
@@ -272,6 +279,122 @@ def definitions():
             ax.text(i, .1, i, ha="center", va="center", fontsize=7, color=SOFT)
         ax.text(9.75, .8, verdict, ha="left", va="center", fontsize=8.5)
     save(fig, "definitions")
+
+
+def positions():
+    """Sections 4.4 to 4.7 on small words: split pairs, blocking pairs, punctured mirror, upper half."""
+    m, c, mirror = 10, (0, 1, 2, 2, 1, 3, 3, 2, 2, 3), (0, 1, 2, 2, 1, 3, 1, 2, 2, 1)
+    fig, axes, cell, title = page(7.2)
+
+    def number(ax, x, y, value, strong=False):
+        ax.text(x, y, value, ha="center", va="center", fontsize=8, color=INK if strong else SOFT)
+
+    # (a): the modular sum of c in the folded view, and the reason why its summands are in split pairs
+    assert modular_sums(c, m) == [(6, 9)] and splits(c, m) == [1, 4]
+    changed = c[:4] + (3,) + c[5:]
+    assert violations(changed, 9) == [(4, 5)]
+    title(.12, "a", "Section 4.4: the summands 6 and 9 of a modular sum lie in split pairs")
+    ax = axes(0, 1.42, .42, -1.2, 8.4)
+    for x in range(1, 5):
+        cell(ax, x, 1.75, c[x], h=.88)
+        cell(ax, x, .72, c[m - x], h=.88, edge="wraps" if m - x in (6, 9) else None)
+        number(ax, x, 2.85, x)
+        number(ax, x, .45, m - x, m - x in (6, 9))
+        if c[x] != c[m - x]:
+            ax.text(x, .02, "split", ha="center", va="center", fontsize=8)
+    cell(ax, 5.4, 1.23, c[5], h=.88, edge="wraps")
+    number(ax, 5.4, .96, 5, True)
+    ax.text(6.15, 1.67, "6 + 9 = 15,\nwhich is 5\nmodulo 10", ha="left", va="center", fontsize=8)
+    ax = axes(.44, 1.42, .56, -.1, 10.9)
+    ax.text(5, 2.62, "If {4, 6} were matched, 4 would have colour 3 as well:", ha="center", va="center", fontsize=8)
+    for i in range(1, m):
+        cell(ax, i, 1.25, changed[i], edge=i in (4, 5, 9))
+        number(ax, i, 1.0, i, i in (4, 5, 9))
+    ax.text(5, .42, "4 + 5 = 9 is a true sum, so the word is not proper", ha="center", va="center", fontsize=8)
+
+    # (b): which colours are blocked at 10
+    title(1.74, "b", "Section 4.5: a pair x + y = 10 in one colour blocks that colour at 10")
+    for left, word, free, verdict in ((.0, mirror, [], "a mirror: no colour is left, so it stops at 9"),
+                                      (.51, c, [1], "both pairs of colour 1 are split: 10 can have colour 1")):
+        block = {a: [x for x in range(1, 6) if word[x] == word[m - x] == a] for a in (1, 2, 3)}
+        assert [a for a in block if not block[a]] == free == [a for a in (1, 2, 3) if proper_prefix(word + (a,)) == 10]
+        ax = axes(left, 3.22, .49, -.05, 11.0)
+        for i in range(1, m):
+            cell(ax, i, 1.25, word[i])
+            number(ax, i, 1.0, i)
+        number(ax, 10.3, 1.0, 10, True)
+        if free:
+            cell(ax, 10.3, 1.25, free[0])
+        else:
+            ax.add_patch(Rectangle((9.86, 1.25), .88, .8, fc=PAPER, ec=SOFT, lw=.8, ls=(0, (2, 2))))
+            ax.text(10.3, 1.65, "–", ha="center", va="center", color=SOFT)
+        for x in range(1, 5):
+            if word[x] == word[m - x]:
+                ax.add_patch(Arc((5, 2.1), 2 * (5 - x), 1.2 * (5 - x) ** .62, theta1=0, theta2=180, lw=1.5,
+                                 color=HUES[word[x] - 1]))
+        text = "    ".join(f"{a}: " + (", ".join(f"{x}+{m - x}" for x in block[a]) or "free") for a in block)
+        ax.text(5.4, .52, text, ha="center", va="center", fontsize=8)
+        ax.text(5.4, .05, verdict, ha="center", va="center", fontsize=8)
+
+    # (c): a word with centre 12 and its punctured mirror
+    m, h = 12, 5
+    c = canonical("12331221321")
+    hole = [0] + [0 if x in (4, 8) else c[min(x, m - x)] for x in range(1, m)]
+    assert proper_prefix(c) == 11 and splits(c, m) == [4, 5]
+    assert not [(x, y) for x in range(1, m) for y in range(x, m) if hole[x] and hole[x] == hole[y] == hole[(x + y) % m]]
+    assert [x for x in range(1, m) if hole[x] and hole[x] != c[x]] == [7]
+    title(3.56, "c", "Section 4.6: a proper word for M = 12 and its punctured mirror")
+    ax = axes(0, 4.71, 1, -3.4, 16.6)
+    ax.text(.3, 2.0, "the word", ha="right", va="center", fontsize=9)
+    ax.text(.3, .75, "punctured mirror", ha="right", va="center", fontsize=9)
+    for i in range(1, m):
+        cell(ax, i, 1.6, c[i])
+        number(ax, i, 2.6, i)
+        if hole[i]:
+            cell(ax, i, .35, hole[i])
+        else:
+            ax.add_patch(Rectangle((i - .44, .35), .88, .8, fc=PAPER, ec=SOFT, lw=.8, ls=(0, (2, 2))))
+    ax.add_patch(FancyArrowPatch((7, 1.6), (7, 1.13), arrowstyle="-|>", mutation_scale=9, lw=1.4, color=INK,
+                                 shrinkA=0, shrinkB=0))
+    ax.plot([6, 6], [-.05, .3], color=SOFT, lw=.8)
+    ax.text(3.2, .06, "copied", ha="center", va="center", fontsize=8, color=SOFT)
+    ax.text(9.2, .06, "reflected", ha="center", va="center", fontsize=8, color=SOFT)
+    ax.text(11.8, 2.0, "split: {4, 8} and {5, 7}", ha="left", va="center", fontsize=8)
+    ax.text(11.8, .75, "4 and 8 blank; 7 changes\nto the colour of 5", ha="left", va="center", fontsize=8)
+
+    # (d): the lists of the upper half, one row per colour, and the pairs that exclude each other
+    n = 11
+    lists = {z: [a for a in (1, 2, 3) if not any(c[x] == c[z - x] == a for x in range(z - h, z // 2 + 1))]
+             for z in range(h + 1, n + 1)}
+    clash = [(z, y, c[y - z]) for z in lists for y in lists
+             if 0 < y - z <= h and c[y - z] in lists[z] and c[y - z] in lists[y]]
+    assert list(lists.values()) == [[2], [1, 2], [1, 2], [1, 2, 3], [2, 3], [1, 2, 3]]
+    assert clash == [(6, 8, 2), (7, 8, 1), (7, 9, 2), (8, 9, 1), (8, 10, 2), (9, 11, 2)]
+    assert all(c[z] in lists[z] for z in lists) and not any(c[z] == c[y] == a for z, y, a in clash)
+    title(4.98, "d", "Section 4.7: with positions 1 to 5 fixed, the colours that are left for 6 to 11")
+    ax = axes(0, 7.2, 1, -3.4, 16.6)
+    rows = {1: 5.0, 2: 3.3, 3: 2.0}
+    for i in range(1, h + 1):
+        cell(ax, i, rows[2], c[i])
+        number(ax, i, rows[2] - .25, i)
+    ax.text(3, rows[2] + 1.1, "fixed", ha="center", va="center", fontsize=8, color=SOFT)
+    for a, y in rows.items():
+        for z in lists:
+            if a in lists[z]:
+                cell(ax, z + .6, y, a)
+            else:
+                ax.text(z + .6, y + .4, "×", ha="center", va="center", fontsize=9, color=SOFT)
+    for z in lists:
+        number(ax, z + .6, 1.72, z)
+        cell(ax, z + .6, .3, c[z])
+    for z, y, a in clash:
+        ax.add_patch(Arc(((z + y) / 2 + .6, rows[a] + .83), y - z, .62 if y - z == 1 else .85, theta1=0, theta2=180,
+                         lw=1.3, color=INK))
+    for y, text in ((rows[1], "arcs at distance 1, because\nposition 1 has colour 1"),
+                    (rows[2], "arcs at distance 2, because\nposition 2 has colour 2"),
+                    (rows[3], "no arcs"), (.3, "a choice without both ends\nof an arc: the word of (c)")):
+        ax.text(12.3, y + .4, text, ha="left", va="center", fontsize=8)
+    save(fig, "positions")
 
 
 def folded():
@@ -592,7 +715,7 @@ def frontier():
     save(fig, "frontier")
 
 
-FIGURES = [records, definitions, folded, nested, dilation, landscape, patterns, common, families, frontier]
+FIGURES = [records, definitions, folded, nested, dilation, positions, landscape, patterns, common, families, frontier]
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

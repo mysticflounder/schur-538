@@ -363,6 +363,19 @@ sum is $\{M-p,M-p\}$, since $p+p<M$ and $p+(M-p)=M$. This gives at most
 $s(s-1)/2+s$ modular sums.
 \end{proof}
 
+\hyperref[fig:positions]{Figure~\ref*{fig:positions}}(a) shows the first part of the proof on the word of \hyperref[fig:definitions]{Figure~\ref*{fig:definitions}}.
+
+\begin{figure}[p]
+\centering
+\includegraphics{positions}
+\caption{The rules of Sections 4.4 to 4.7 on small words. Colours and boxes are as in \hyperref[fig:definitions]{Figure~\ref*{fig:definitions}}. (a) The word $c=122133223$ with $x$ above $10-x$; position 5 is its own partner. Its modular sum $\{6,9\}$ uses one position of each split pair.
+On the right, 4 gets the colour of 6, so that $\{4,6\}$ is matched. Then $4+5=9$ is a true sum.
+(b) An arc joins a pair with sum 10 in one colour, and $5+5$ counts as well. Position 10 cannot have such a colour. In the mirror of \hyperref[fig:definitions]{Figure~\ref*{fig:definitions}}(b) this blocks all three colours. In $c$ it blocks 2 and 3 but not 1.
+(c) A proper word of length 11. The punctured mirror leaves the compulsory pair $\{4,8\}$ blank, keeps the positions up to 6 and reflects them. It has no modular sum.
+(d) The first five letters of the word of (c) are fixed. A cross marks a colour that condition (i) of \hyperref[lem:upper]{Lemma~\ref*{lem:upper}} removes: 8 cannot have colour 3, for example, because $4+4=8$. An arc joins two positions that condition (ii) does not allow to have that colour together: if 7 and 8 had colour 1, then $1+7=8$ would be a true sum. The last row is one choice that satisfies both conditions.}
+\label{fig:positions}
+\end{figure}
+
 Under the hypotheses of the proposition, the bound is never attained when $M=3m$. The pair $\{m,2m\}$ is split by \hyperref[lem:three]{Lemma~\ref*{lem:three}}. The only possible modular sum inside it is $2m+2m\equiv m$, and
 $c(m)\ne c(2m)$. So there are at most $s(s+1)/2-1$ modular sums.
 
@@ -395,7 +408,7 @@ The new sums are $x+(M-x)=M$.
 
 We say that a pair $\{x,M-x\}$ whose members both have colour $a$ \emph{blocks} $a$ at $M$; here $x=M/2$ is allowed. Reflection creates blocking pairs: a mirror
 blocks each of its colours at $M$. So a mirror about $M$ that uses all six colours stops at
-$M-1$, and a longer word needs another centre. E\c{s}er's word has between 31 and
+$M-1$, and a longer word needs another centre (\hyperref[fig:positions]{Figure~\ref*{fig:positions}}(b)). E\c{s}er's word has between 31 and
 73 blocking pairs in each colour at 546, and Goyal's between 30 and 56.
 
 \subsection{Punctured mirrors}
@@ -408,6 +421,8 @@ Let $M=3m$. A \emph{punctured mirror} is a mirror colouring of the nonzero resid
 punctured mirror \emph{of} a word $c$ takes the letters of $c$ at the positions
 $x\le M/2$, $x\ne m$, and reflects them.
 \end{definition}
+
+\hyperref[fig:positions]{Figure~\ref*{fig:positions}}(c) shows a small example.
 
 \begin{lemma}\label{lem:punctured}
 Let $M=3m$, let $c$ be proper on $[M-1]$, and suppose that its punctured mirror has a modular sum.
@@ -448,7 +463,7 @@ a sum in one colour.
 
 E\c{s}er uses $n=545$ and $h=273$, and states that the two conditions suffice. Condition (i) removes colours from single positions and (ii)
 restricts pairs of positions, so the upper half is a list-colouring problem with constraints on at
-most two positions. This is much smaller than the original problem, where a constraint
+most two positions (\hyperref[fig:positions]{Figure~\ref*{fig:positions}}(d)). This is much smaller than the original problem, where a constraint
 concerns up to three positions.
 
 \section{Reaching 545}\label{sec:reach}

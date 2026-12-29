@@ -17,7 +17,7 @@
 | `five.py` | the 66 families of proper five-colourings of [160] and their sizes |
 | `common49/` | every proper six-colouring of {1,…,546} differs from each dilate of the common pattern in at least 49 of its 420 fixed positions: the written argument (`PROOF.md`), the tables and `verify.py` (standard library, about 30 s) |
 | `one_split.py` | no completion of the 23 patterns has {182, 364} as its only split pair, and none is free of modular sums about 546 (`cadical`, `drat-trim`) |
-| `figures.py` | the ten figures (matplotlib, numpy, scipy) |
+| `figures.py` | the eleven figures (matplotlib, numpy, scipy) |
 | `tables.py` | writes `generated.tex`; the distances between the patterns and the descriptions of the families |
 | `extreme4.cpp` | the 273 proper four-colourings of 1 to 44, in `data/schur4-44.txt` |
 
