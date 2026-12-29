@@ -193,11 +193,10 @@ We checked both words with our own programs, which share no code with the source
 also gives a Lean proof. Our repository has another one, the theorem
 \lean{SixClosure}{schurNumber\_six\_lower}, which takes its colouring from the family of \hyperref[thm:many]{Theorem~\ref*{thm:many}}.
 
-\paragraph{How they were found.} E\c{s}er initiated a search with OpenAI Codex, in which a
-GPT-6.3-Astra run repaired a partly reflected colouring \cite[Sections~1.1 and~3]{Ese26}. In
-a follow-up run of Goyal's experiment a single Codex agent with GPT-6.3-Astra worked without web access; it reached
-536 in its first two rounds, and 537 and then 545 in its third \cite{GoyR}. So the two words come from separate runs of the
-same model.
+\paragraph{Search methods.} Both partitions were found by AI agents, in separate runs of the same model, GPT-6.3 Astra, in
+OpenAI Codex. E\c{s}er's preprint reports that E\c{s}er initiated the search and that the run repaired a partly reflected colouring
+\cite[Sections~1.1 and~3]{Ese26}. Goyal's partition comes from a follow-up run of the experiment, in which one agent worked alone
+and without web access. According to the log, its best length was 536 after two rounds, and in the third round it reached 537 and then 545 \cite{GoyR}.
 
 \paragraph{How they compare.} Both words are reflections about 546 up to a few pairs: E\c{s}er's
 word breaks 3 of the 272 pairs $\{x,546-x\}$, and Goyal's breaks 18. They look unrelated as printed. After
