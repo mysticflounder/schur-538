@@ -219,11 +219,14 @@ $[M-1]$. For the known words, $M$ is one more than the length: $M=546$ for the w
 length 545.
 
 \begin{definition}\label{def:rules}
-A pair $\{x,M-x\}$ with $x\ne M-x$ is \emph{split} when $c(x)\ne c(M-x)$, and
-\emph{matched} otherwise. The colouring is a \emph{mirror} about $M$ when no pair is split. A \emph{modular sum} is an unordered pair
-$\{x,y\}$ of nonzero residues, $x=y$ allowed, with $x+y\not\equiv 0$ and
-$c(x)=c(y)=c(x+y)$. A \emph{unit} modulo $M$ is a residue $u$ with $\gcd(u,M)=1$. For a unit $u$, the \emph{dilate} of $c$ by $u$, written $D_uc$, is the colouring
-$i\mapsto c(ui)$, where $ui$ is taken modulo $M$. This is a colouring of all nonzero residues, because $ui\not\equiv0$ when $i\not\equiv0$.
+For a colouring $c$ as above:
+\begin{enumerate}[label=\textbf{\thetheorem\alph*.},ref=\thetheorem\alph*,leftmargin=*]
+\item \textbf{Split and matched pairs.} A pair $\{x,M-x\}$ with $x\ne M-x$ is \emph{split} when $c(x)\ne c(M-x)$, and \emph{matched} when $c(x)=c(M-x)$.
+\item \textbf{Mirror.} The colouring is a \emph{mirror} about $M$ when no pair is split.
+\item \textbf{Modular sum.} A \emph{modular sum} is an unordered pair $\{x,y\}$ of nonzero residues, $x=y$ allowed, with $x+y\not\equiv 0$ and $c(x)=c(y)=c(x+y)$.
+\item \textbf{Dilate.} A \emph{unit} modulo $M$ is a residue $u$ with $\gcd(u,M)=1$. For a unit $u$, the \emph{dilate} of $c$ by $u$, written $D_uc$, is the colouring $i\mapsto c(ui)$, where $ui$ is taken modulo $M$.
+This is a colouring of all nonzero residues, because $ui\not\equiv0$ when $i\not\equiv0$.
+\end{enumerate}
 \end{definition}
 
 A dilate only relabels the residues, so it has the same number of split pairs and the same number of
