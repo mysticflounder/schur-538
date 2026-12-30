@@ -8,7 +8,7 @@ The second version of the paper keeps the partition of {1, …, 538} and adds:
 
 - both partitions of {1, …, 545}, checked;
 - the rules behind the length 545, each with a proof, and a recipe that uses them;
-- the 3 581 986 partitions of {1, …, 545} that we know, and their common shape; 149 175 of them are in a public list;
+- the 3 606 212 partitions of {1, …, 545} that we know, and their common shape; 149 175 of them are in a public list;
 - a description of each of the 23 families into which they fall, and one pattern of 420 positions that recognizes all of them;
 - the modular and palindromic variants of the problem, and a comparison with five colours;
 - what is known about 546, with the results of Eşer on split pairs. Whether S(6) ≥ 546 is open: 545 ≤ S(6) ≤ 1836;

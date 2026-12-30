@@ -30,10 +30,14 @@
 \newcommand{\newlean}[2]{\href{https://github.com/mysticflounder/schur-numbers-research/blob/91ce06d5409553072c8ef466744579efaa23fad5/lean/ClassicalSchur/#1.lean}{\texttt{#2}}}
 \newcommand{\latest}[2]{\href{https://github.com/mysticflounder/schur-numbers-research/blob/fc30d5a50d17b40b32eb94bf64628cf66d8a461e/#1}{\texttt{#2}}}
 \newcommand{\latestlean}[2]{\latest{lean/ClassicalSchur/#1.lean}{#2}}
+\newcommand{\newest}[2]{\href{https://github.com/mysticflounder/schur-numbers-research/blob/e10b995e2f3cbfd8339b72770f2e878cc882a4ca/#1}{\texttt{#2}}}
+\newcommand{\newestlean}[2]{\newest{lean/ClassicalSchur/#1.lean}{#2}}
 \newcommand{\fork}[2]{\href{https://github.com/Hephaestus-Zero/schur-numbers-research/blob/cb4dd66acd267548dcea81e2df5f596506265325/#1}{\texttt{#2}}}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \graphicspath{{figures/}}
 \newcounter{none}
+% A free position in a word table: a grey box as wide as one digit cell and as high as a digit, over a period that keeps the position in copied text.
+\newcommand{\free}{\textcolor{black!20}{\rlap{.}\makebox[\fontcharwd\font`0]{\rule{.8\fontcharwd\font`0}{\fontcharht\font`0}}}}
 \setlist{itemsep=2pt,topsep=4pt}
 \input{generated}
 
@@ -136,7 +140,7 @@ the program that found the word of length 538. Version~1 said that a program fou
 \paragraph{Kinds of statement.}
 Statements called Lemma, Proposition, Theorem or Corollary are proved here or in the cited paper.
 A \emph{Theorem (Lean)} is proved in the Lean~4 proof assistant, in the author's public repository
-\cite{SNR} at the commit fixed in \hyperref[sec:data]{Section~\ref*{sec:data}}; we name the Lean theorem and do not repeat the proof. There are three exceptions. \hyperref[thm:small]{Theorem~\ref*{thm:small}} is in a later commit of that repository. The results on the 23 families and on 26 terminal positions (up to the number $1\,607$) that are new since 23~December are in a still later one. Each link goes to the right commit. And
+\cite{SNR} at the commit fixed in \hyperref[sec:data]{Section~\ref*{sec:data}}; we name the Lean theorem and do not repeat the proof. There are three exceptions. \hyperref[thm:small]{Theorem~\ref*{thm:small}} is in a later commit of that repository. The results on the 23 families and on 26 terminal positions that are new since 23~December, and the last row of \hyperref[tab:obstructions]{Table~\ref*{tab:obstructions}}, are in still later ones. Each link goes to the right commit. And
 \hyperref[thm:four]{Theorem~\ref*{thm:four}} is in E\c{s}er's fork of it. A
 \emph{Computation} was checked by a program on the finite data that it names, and says nothing
 beyond those data. The bound $49$ in \hyperref[cor:mask]{Corollary~\ref*{cor:mask}} also rests on a finite check by a program; its full written argument is in the repository of this paper. A \emph{Conjecture} is open.
@@ -590,8 +594,8 @@ public, and the reader can check only the word of \hyperref[tab:O]{Table~\ref*{t
 \section{The known words of length 545}\label{sec:landscape}
 
 After 13~December we collected words of length 545 from repairs, changes of single
-letters, dilations and new searches. On 26~December 2026 our databases and the two lists in the repository \cite{SNR} together held
-$\KnownWords$ of them, distinct up to the names of the colours. We call these the \emph{known words}. The lists contain $149\,175$ of them; the
+letters, dilations and new searches. On 29~December 2026 our database held
+$\KnownWords$ of them, distinct up to the names of the colours. We call these the \emph{known words}. The two lists in the repository \cite{SNR} contain $149\,175$ of them; the
 others are not public. The known words are not an independent sample, since most were derived from other known words.
 
 \begin{computation}\label{comp:list}
@@ -656,7 +660,7 @@ each has only one possible colour in its completions. We read $K$ on the residue
 \begin{table}[ht]
 \centering\small
 \WordK
-\caption{The common pattern $K$ of the 23 families. A dot is a free position.}
+\caption{The common pattern $K$ of the 23 families. A grey box is a free position.}
 \label{tab:K}
 \end{table}
 
@@ -882,7 +886,7 @@ And no count shows that the $23$ families contain every word.
 
 A proper word of length $n\ge546$ has a proper prefix of length 546. So $S(6)=545$ if no proper
 six-colouring of $[546]$ exists, and otherwise $S(6)\ge546$. This section gives the state of that question in the repository
-\cite{SNR} on 21~December 2026, with \hyperref[thm:small]{Theorem~\ref*{thm:small}} added there on 23~December and the results on $26$ terminal positions below, up to the number $1\,607$, on 25~December, and in E\c{s}er's fork of it at the later commit \texttt{cb4dd66a}, which is not merged into the repository.
+\cite{SNR} on 21~December 2026, with \hyperref[thm:small]{Theorem~\ref*{thm:small}} added there on 23~December and the results on $26$ terminal positions below, up to the number $1\,607$, on 25~December and up to $1\,098$ on 29~December, and in E\c{s}er's fork of it at the later commit \texttt{cb4dd66a}, which is not merged into the repository.
 
 \subsection{Bounds}
 
@@ -1025,7 +1029,20 @@ The next case is a terminal colour with exactly $26$ positions. In a normalized 
 (\latestlean{TerminalHigh546}{high\_of\_maximal}, \latestlean{Upper26Result}{high\_at\_most\_fourteen}), at least $11$ below $273$ (\latestlean{Upper26Result}{low\_at\_least\_eleven}) and at least seven odd elements (\latestlean{Upper26Parity}{odd\_count\_of\_maximal}).
 Sort these sets by the number of elements from $274$ to $545$ and by the numbers of odd elements below and above $273$. The bounds leave $1\,617$ combinations, and Lean
 excludes ten of these (\latest{research/obstruction-closure-matrix/k26-certificates/README.md}{k26-certificates}). The other $1\,607$ remain. In such a set every position outside it is a sum, a difference or a half of members, so the set needs enough members of each kind to reach all positions.
-Counting even and odd positions in the two halves in this way leaves $1\,110$ combinations. A separate argument excludes the $12$ of these that have exactly $19$ odd elements, which leaves $1\,098$. We have proved this bound in Lean too. Finer counts, among them counts by intervals and by residues, leave $992$; these rest on programs outside Lean. The Lean files for $1\,098$ and the programs for $992$ are not public. We do not know whether any of the $992$ occurs, so this case is open too.
+Counting even and odd positions in the two halves in this way leaves $1\,110$ combinations. A separate argument excludes the $12$ of these that have exactly $19$ odd elements, which leaves $1\,098$. This bound is proved in Lean too (\newestlean{TerminalK26Profiles}{maximal1098}, \newestlean{TerminalK26Profiles/ClassicalCase}{maximal\_excludes\_19\_split}). Finer counts, among them counts by intervals and by residues, leave $992$; these rest on programs outside Lean. The programs for $992$ are not public. We do not know whether any of the $992$ occurs, so this case is open too.
+
+If no proper word of length 546 has more than $26$ terminal positions, then every such word has $25$ or $26$, and at least $24$ split pairs (\newestlean{TerminalThree546}{of\_max26}). The reason is that every sum-free set of $24$ positions that contains $546$ has room for three more
+at once, all below $273$ or all above it (\newestlean{TerminalThree546}{three}). So a proper word with at most $24$ terminal positions can be changed into one with $27$. The proof counts how often each position can be reached and ends in a finite certificate with $511$ nodes, which the Lean kernel checks.
+
+If $K_{\max}$ is between $27$ and $32$, some word with $K_{\max}$ terminal positions has many positions that are hard to recolour. Choose, among these words, one with the largest sum of terminal positions. Call a terminal position $x<546$ \emph{exchangeable} if the terminal class stays
+sum-free when $x$ is replaced by one larger position or by two positions. Then no other colour can take $x$: otherwise the exchange would give a proper word with more terminal positions or a larger sum. This holds for the colours of the word itself and, after the exchange, for every colouring of the remaining positions
+with five sum-free classes (\newestlean{TerminalExchangeWords546}{blocked\_sites}). At least $18$, $16$, $14$, $12$, $9$ or $2$ positions are exchangeable for $K_{\max}=27,\dots,32$ (\newestlean{TerminalExchangeWords546}{loose\_card}). The proof counts how often each position from $274$ to $545$ can be reached, by all
+terminal positions and by the exchangeable ones, and the Lean kernel checks six finite certificates with $748\,669$ steps in total. This excludes none of these values of $K_{\max}$.
+
+A word with few split pairs leads to a word with many terminal positions. Each terminal position below 546 lies in a split pair of its own, so there are at most as many of them as split pairs. If there are at most four, then many of the positions from $274$ to $545$ can take
+the terminal colour at the same time, and this gives a proper word with at least $75$ terminal positions (\newestlean{TerminalFewSites546}{of\_few\_sites}). Such positions can be chosen together if no two of them differ by a terminal position. Choosing them by their residues modulo a suitable $m\le150$ gives enough of them, and the Lean kernel checks
+in $469\,738$ steps that a suitable $m$ always exists. For at most six split pairs an elementary count gives at least $46$ terminal positions (\newestlean{TerminalSixSplits546}{of\_six\_splits}). With more computation the bound for six is $75$ as well, but this is not proved in Lean: for five or six terminal positions below 546 the finite check is much larger, and $554\,086$ sets
+need their own choice of positions (\newest{research/obstruction-closure-matrix/small-certificate/rotations/README.md}{rotations}).
 
 \subsection{The known words do not lead to 546}
 
@@ -1061,12 +1078,76 @@ within 59 changes of a word of length 546.
 $S(6)=545$.
 \end{conjecture}
 
-The evidence is limited. It consists of the results above and of searches that found nothing, and most of those started from the known families or used their
-structure. In one recent series, each of $3\,168$ runs made its first word from a five-colouring that it found itself, continued from its own words, and was given no known word. Of these runs, $72$ reached length 545 and none went further. The searches themselves saved $80$ different words of length 545, in $16$ of the $23$ families. With the images that the same runs formed afterwards there are $178$, in all $23$ families. All of them lie in the known families.
-The search works with near-mirrors, residues and dilations, and its method was designed after a study of known words of length 545. So it says little about words without such a structure. Its programs and records, from which these counts come, are not public. A second structure at 545, or a word of length 546 far from all known words, is not excluded by anything
-in this paper. By \hyperref[lem:block]{Lemma~\ref*{lem:block}}, \hyperref[conj:545]{Conjecture~\ref*{conj:545}} holds if in every proper six-colouring of $[545]$ each colour
+Since $S(6)\ge545$ is known (\hyperref[thm:545]{Theorem~\ref*{thm:545}}), the conjecture says that $[546]$ has no proper six-colouring. It is a statement about one finite set. One proper word of length 546 would refute it, and such a word can be checked at once.
+We know no proof and no strong evidence. E\c{s}er leaves the value open \cite{Ese26}, and Reynaud conjectures $S(6)\ge566$ \cite{Rey26}, which contradicts \hyperref[conj:545]{Conjecture~\ref*{conj:545}}.
+
+\paragraph{What the obstructions say so far.} Most of the work on the upper bound looks for conditions that a proper word $c$ of length 546 must satisfy. If they become contradictory, the conjecture is proved. \hyperref[tab:obstructions]{Table~\ref*{tab:obstructions}} collects them.
+They come from three sides: the split pairs, the positions of the terminal colour, and the distance from the known words. Let $K_{\max}$ be the largest number of positions, 546 included, that the terminal colour has in any proper word of length 546.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.50\textwidth}p{0.27\textwidth}p{0.15\textwidth}@{}}
+\toprule
+If $c$ is a proper word of length 546, then & Basis & Source\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Split pairs}}\\
+$c$ has at least four split pairs & Lean & \hyperref[thm:four]{Theorem~\ref*{thm:four}}\\
+$c$ has at least five & Lean, with $S(5)\le160$ & \hyperref[thm:five]{Theorem~\ref*{thm:five}}\\
+$c$ has at least six & computation, with $S(5)\le160$; audit open & \hyperref[comp:six]{Computation~\ref*{comp:six}}\\
+at least $22$ of the numbers $1,\dots,90$ are deficient, if $182$ and $364$ do not have the terminal colour & Lean and computation & \hyperref[comp:deficient]{Computation~\ref*{comp:deficient}}\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{The terminal colour}}\\
+each colour has at most $219$ positions & Lean, with $S(5)\le160$ & \hyperref[thm:sets]{Theorem~\ref*{thm:sets}}\\
+there is a normalized word with at least $26$ terminal positions and at least $25$ split pairs & Lean & \hyperref[thm:normal]{Theorem~\ref*{thm:normal}}, \hyperref[thm:small]{Theorem~\ref*{thm:small}}\\
+if $c$ has at most four positions below 546 with the terminal colour, or at most four split pairs, then $K_{\max}\ge75$ & Lean & \newestlean{TerminalFewSites546}{of\_few\_sites}\\
+if $c$ has at most six split pairs, then $K_{\max}\ge46$ & Lean & \newestlean{TerminalSixSplits546}{of\_six\_splits}\\
+if $c$ has at most six split pairs, then $K_{\max}\ge75$ & proof with a computation & \newest{research/obstruction-closure-matrix/small-certificate/rotations/README.md}{rotations}\\
+if $K_{\max}=26$, then every proper word of length 546 has $25$ or $26$ terminal positions and at least $24$ split pairs & Lean & \newestlean{TerminalThree546}{of\_max26}\\
+if $K_{\max}=26$, then a terminal class with $26$ positions has one of $992$ combinations of counts & computation; Lean for $1\,098$ & \newestlean{TerminalK26Profiles}{maximal1098}\\
+if $K_{\max}=27$, $28$, $29$, $30$, $31$ or $32$, then in a suitable word at least $18$, $16$, $14$, $12$, $9$ or $2$ terminal positions are blocked in all other colours, even after certain exchanges & Lean & \newestlean{TerminalExchangeWords546}{blocked\_sites}\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{The known words}}\\
+$c$ differs from every word of the 23 families in at least $60$ positions & Lean & \hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}}\\
+$c$ differs from every dilate of $K$ in at least $49$ fixed positions & proof with a computation & \hyperref[cor:mask]{Corollary~\ref*{cor:mask}}\\
+the changes at the fixed positions of a pattern contain a set that must be made at once: no smaller nonempty part of it leaves a proper colouring of these positions & Lean & \newestlean{PinRepair}{PinRepair}\\
+\bottomrule
+\end{tabular}
+\caption{Conditions on a proper six-colouring of $[546]$.}
+\label{tab:obstructions}
+\end{table}
+
+We know no contradiction between these conditions, and each side has a gap. For the split pairs, the range from 6 to 272 is open. The rows with $K_{\max}\ge46$ and $K_{\max}\ge75$ show one way to reach it from below: a word with few split pairs would lead to another proper word with a large terminal class, so excluding large classes would also exclude few split pairs without a bound for $S(5)$.
+For the terminal colour, work is in progress on $K_{\max}=26$, where $992$ combinations remain. For $27$ to $32$ we have only the blocked positions of the table, and for larger values only the upper bounds. The conditions on known words say nothing about a word with a different structure.
+
+\paragraph{Reasons to believe it.}
+\begin{itemize}
+\item \emph{The smaller cases look alike.} All $273$ longest words for four colours are near-mirrors about $45=S(4)+1$, with at most six split pairs. If Heule's count is right, all longest words for five colours come from the dilates of one pattern modulo $161=S(5)+1$ (\hyperref[comp:five]{Computation~\ref*{comp:five}}).
+The known words of length 545 have a structure of the same kind about 546: most of their pairs are matched, and all of them contain a dilate of one pattern $K$ (\hyperref[thm:mask]{Theorem~\ref*{thm:mask}}).
+\item \emph{A conjecture of this kind was right for five colours.} Exoo found a word of length $160$ in 1994 \cite{Exo94}. From searches among symmetric partitions Fredricksen and Sweet conjectured in 2000 that $160$ is the largest length of such a partition, ``and perhaps'' that $S(5)=160$ \cite{FS00}. Heule proved $S(5)=160$ in 2017 \cite{Heu18}.
+\item \emph{The known words are far from 546.} The 23 families have more than $10^{29}$ words, and each of them differs from every proper word of length 546 in at least $60$ positions (\hyperref[thm:sixty]{Theorem~\ref*{thm:sixty}}).
+\item \emph{The obstructions keep growing.} Every condition in \hyperref[tab:obstructions]{Table~\ref*{tab:obstructions}} is a restriction that a word of length 546 would have to satisfy, and several of them were strengthened in December 2026.
+\item \emph{Searches stopped at 545.} In one recent series, each of $3\,168$ runs made its first word from a five-colouring that it found itself, continued from its own words, and was given no known word. Of these runs, $72$ reached length 545 and none went further.
+The searches themselves saved $80$ different words of length 545, in $16$ of the $23$ families. With the images that the same runs formed afterwards there are $178$, in all $23$ families. All of them lie in the known families. The programs and records of these runs are not public.
+\end{itemize}
+
+\paragraph{Reasons to doubt it.}
+\begin{itemize}
+\item \emph{The record has moved recently.} The bound $536$ stood from 2000 to October 2026 and was then raised three times in less than two months (\hyperref[tab:records]{Table~\ref*{tab:records}}). A bound that no search has improved for years can still be far from the truth.
+\item \emph{The searches are not independent of the known words.} Most of them started from the known families or used their structure. The series above works with near-mirrors, residues and dilations, and its method was designed after a study of known words of length 545. So it says little about words without such a structure.
+\item \emph{The known words lack a property of the smaller cases.} For $k\le5$ some longest word has no modular sum, which is the statement $S_{\mathrm{mod}}(k)=S(k)$ of \hyperref[sec:landscape]{Section~\ref*{sec:landscape}}. Every word of the 23 families has a modular sum (\hyperref[thm:mod]{Theorem~\ref*{thm:mod}}).
+So if \hyperref[conj:545]{Conjecture~\ref*{conj:545}} and the conjecture $S_{\mathrm{mod}}(6)=S(6)$ of Abbott and Wang are both true, there is a word of length 545 outside the 23 families.
+\item \emph{The growth would slow down.} The quotients $S(k+1)/S(k)$ for $k=1,2,3,4$ are $4$, $3.25$, about $3.38$ and about $3.64$, and $545/160$ is about $3.41$. If the last quotient did not fall, $S(6)$ would be at least $582$. Four quotients are too few to support a conclusion. Reynaud's value $566$ also comes from extending a rule that fits the five known values.
+\item \emph{The largest range is open.} Nothing excludes words of length 546 with many split pairs, and nothing in this paper excludes a second structure at 545 or a word of length 546 far from all known words.
+\end{itemize}
+
+\paragraph{What would prove it.} Two routes are reduced to a stated remainder. The first goes through the number of split pairs: with $S(5)\le160$, it remains to exclude words with exactly five split pairs, where the audit of \hyperref[comp:six]{Computation~\ref*{comp:six}} is open, and words with $6$ to $272$. The second needs no bound for $S(5)$: it remains to exclude the normalized words with at least $26$ positions of the terminal colour and at least $25$ split pairs (\hyperref[thm:small]{Theorem~\ref*{thm:small}}).
+A third formulation uses only words of length 545. By \hyperref[lem:block]{Lemma~\ref*{lem:block}}, \hyperref[conj:545]{Conjecture~\ref*{conj:545}} holds if in every proper six-colouring of $[545]$ each colour
 has a blocking pair at 546, and if it holds then so does this statement. The Lean form of this test for one word
-(\lean{OneStepExtension}{no\_six\_colour\_extension\_545\_iff}) was prompted by E\c{s}er's discussion of extendible colourings and by a research note on counting Schur colourings that E\c{s}er shared with the author. The following questions seem the most useful next steps.
+(\lean{OneStepExtension}{no\_six\_colour\_extension\_545\_iff}) was prompted by E\c{s}er's discussion of extendible colourings and by a research note on counting Schur colourings that E\c{s}er shared with the author.
+A direct computer proof like the one for five colours looks out of reach: Heule's took more than 14 CPU years, and the proof file has two petabytes \cite{Heu18}.
+
+The following questions seem the most useful next steps.
 
 \begin{enumerate}
 \item \emph{Is there a proper word of length 545 outside the 23 families?} Every known word completes one of the 23 patterns. A
@@ -1142,11 +1223,11 @@ The SHA-256 values of the four strings, in the names used here and without a fin
 \paragraph{Lean.} The file \texttt{lean/SchurSix538.lean} in the repository of this paper proves that $[538]$ has a proper six-colouring, which means $S(6)\ge538$; see
 \url{https://github.com/mysticflounder/schur-538}. The folder \texttt{lean-upper-bound} there proves $S(6)\le1836$, and $S_{\mathrm{pd}}(k)\le S_{\mathrm{mod}}(k)$ for every $k$. The statements marked \emph{Lean} are in
 \url{https://github.com/mysticflounder/schur-numbers-research} at commit
-\repo{README.md}{4e93a397}; the links in the text go to that commit. \hyperref[thm:small]{Theorem~\ref*{thm:small}} and its links are at the later commit \newlean{TerminalNoSmall546}{91ce06d5}. Theorems~\ref{thm:components}, \ref{thm:mask} and~\ref{thm:mod}, the largest numbers of split pairs and modular sums in \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}}, the results on $26$ terminal positions up to the number $1\,607$, and the three beginnings in question~1 of \hyperref[sec:open]{Section~\ref*{sec:open}} are at commit \latest{README.md}{fc30d5a5}. The Lean proof for the number $1\,098$ is not public. \hyperref[thm:four]{Theorem~\ref*{thm:four}} is in E\c{s}er's fork
+\repo{README.md}{4e93a397}; the links in the text go to that commit. \hyperref[thm:small]{Theorem~\ref*{thm:small}} and its links are at the later commit \newlean{TerminalNoSmall546}{91ce06d5}. Theorems~\ref{thm:components}, \ref{thm:mask} and~\ref{thm:mod}, the largest numbers of split pairs and modular sums in \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}}, the results on $26$ terminal positions up to the number $1\,607$, and the three beginnings in question~1 of \hyperref[sec:open]{Section~\ref*{sec:open}} are at commit \latest{README.md}{fc30d5a5}. The Lean proofs for the number $1\,098$, for the first row on $K_{\max}=26$ and the row on $K_{\max}=27$ to $32$, for the rows on at most four and at most six split pairs in \hyperref[tab:obstructions]{Table~\ref*{tab:obstructions}} and for the last row of \hyperref[tab:obstructions]{Table~\ref*{tab:obstructions}} are at commit \newest{README.md}{e10b995e}. \hyperref[thm:four]{Theorem~\ref*{thm:four}} is in E\c{s}er's fork
 \url{https://github.com/Hephaestus-Zero/schur-numbers-research} at commit \fork{research/four-mixed-computation/README.md}{cb4dd66a}. The lemmas and propositions of \hyperref[sec:rules]{Section~\ref*{sec:rules}} are proved here on paper.
 
 \paragraph{Computations and figures.} The programs that made the figures, and that checked Computations~\ref{comp:recipe} and~\ref{comp:list} and the statement about \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}} that every known word completes a pattern, are
-in the folder \texttt{paper} of the repository of this paper, together with the public words. The program \texttt{known.py} made the counts over all known words, from our databases. The program \texttt{one\_split.py} is the SAT check mentioned after \hyperref[thm:mod]{Theorem~\ref*{thm:mod}}, and \texttt{five.py} that of \hyperref[comp:five]{Computation~\ref*{comp:five}}. The program \texttt{check.py} compares the numbers that the text states about the words with the words and with the stored counts. It also checks Computations~\ref{comp:common} and~\ref{comp:mask}, the finite check in the proof of \hyperref[cor:mask]{Corollary~\ref*{cor:mask}}, the statements on $K$ and patterns 1 and 2 in the comparison with five colours, the numbers $1\,617$ and $1\,607$ of combinations for $26$ terminal positions, and the distances and split pairs in the descriptions of the families. The patterns
+in the folder \texttt{paper} of the repository of this paper, together with the public words. The program \texttt{known.py} made the counts over all known words, from our database. The program \texttt{one\_split.py} is the SAT check mentioned after \hyperref[thm:mod]{Theorem~\ref*{thm:mod}}, and \texttt{five.py} that of \hyperref[comp:five]{Computation~\ref*{comp:five}}. The program \texttt{check.py} compares the numbers that the text states about the words with the words and with the stored counts. It also checks Computations~\ref{comp:common} and~\ref{comp:mask}, the finite check in the proof of \hyperref[cor:mask]{Corollary~\ref*{cor:mask}}, the statements on $K$ and patterns 1 and 2 in the comparison with five colours, the numbers $1\,617$ and $1\,607$ of combinations for $26$ terminal positions, and the distances and split pairs in the descriptions of the families. The patterns
 come from the script \repo{research/edit-bound-545/scan.py}{scan.py} of the repository \cite{SNR}. The number of completions in \hyperref[comp:patterns]{Computation~\ref*{comp:patterns}} and \hyperref[comp:box]{Computation~\ref*{comp:box}} are
 results of that repository, and Computations~\ref{comp:six}, \ref{comp:fourfree} and~\ref{comp:deficient} are from E\c{s}er's fork of it. We cite these five from there.
 
@@ -1176,6 +1257,7 @@ word of the program, \emph{palindrome}. On $[M-1]$, a palindrome about $M$ is wh
 \bibitem[CZL26]{CZL26} Z. Chen, L. Zhu, F. Long, A new lower bound for the sixth Schur number: $S(6)\ge537$, preprint, \href{https://arxiv.org/abs/2610.31362v1}{arXiv:2610.31362v1} (2026).
 \bibitem[ER21]{ER21} S. Eliahou, M. P. Revuelta, The Schur degree of additive sets, Discrete Math. 344(5) (2021), 112332. \href{https://doi.org/10.1016/j.disc.2021.112332}{doi:10.1016/j.disc.2021.112332}.
 \bibitem[E\c{s}e26]{Ese26} O. E\c{s}er, A six-colour Schur partition of $\{1,\dots,545\}$, preprint, version~1, 12~December 2026. \url{https://github.com/Hephaestus-Zero/schur-545/tree/v1}.
+\bibitem[Exo94]{Exo94} G. Exoo, A lower bound for Schur numbers and multicolor Ramsey numbers of $K_3$, Electron. J. Combin. 1 (1994), \#R8. \href{https://doi.org/10.37236/1188}{doi:10.37236/1188}.
 \bibitem[FKR04]{FKR04} S. E. Fettes, R. L. Kramer, S. P. Radziszowski, An upper bound of 62 on the classical Ramsey number $R(3,3,3,3)$, Ars Combin. 72 (2004), 41--63.
 \bibitem[FS00]{FS00} H. Fredricksen, M. M. Sweet, Symmetric sum-free partitions and lower bounds for Schur numbers, Electron. J. Combin. 7 (2000), \#R32. \href{https://doi.org/10.37236/1510}{doi:10.37236/1510}.
 \bibitem[Goy26]{Goy26} A. Goyal, Studying swarms, 14~December 2026. \url{https://basecase.vc/notes/studying-swarms/}.
@@ -1185,6 +1267,7 @@ word of the program, \emph{palindrome}. On $[M-1]$, a palindrome about $M$ is wh
 \bibitem[Mas26]{Mas26} L. Masbatin, Schur and weak Schur numbers, state of the art, ten new lower bounds, five new templates, and new upper bounds on both, with $WS(k)\le2\lfloor k!\,e\rfloor-2$, preprint (2026). \href{https://doi.org/10.5281/zenodo.24688855}{doi:10.5281/zenodo.24688855}.
 \bibitem[Rad26]{Rad26} S. P. Radziszowski, Small Ramsey numbers, Electron. J. Combin., Dynamic Survey DS1, revision 18 (2026). \href{https://doi.org/10.37236/21}{doi:10.37236/21}.
 \bibitem[RBN24]{RBN24} B. Romera-Paredes, M. Barekatain, A. Novikov, M. Balog, M. P. Kumar, E. Dupont, F. J. R. Ruiz, J. S. Ellenberg, P. Wang, O. Fawzi, P. Kohli, A. Fawzi, Mathematical discoveries from program search with large language models, Nature 625 (2024), 468--475. \href{https://doi.org/10.1038/s41586-023-06924-6}{doi:10.1038/s41586-023-06924-6}.
+\bibitem[Rey26]{Rey26} P. B. Reynaud, A conjectured lower-bounding sequence for the Schur numbers, its reduction to $S(6)$ and $S(7)$, and the question of an upper-bounding sequence, preprint, version~2, 16~December 2026. \href{https://hal.science/hal-05836388v2}{HAL:hal-05836388v2}.
 \bibitem[Row20]{Row20} F. Rowley, New lower bounds for weak Schur partitions, preprint, \href{https://arxiv.org/abs/2011.11292}{arXiv:2011.11292} (2020).
 \bibitem[Sch16]{Sch16} I. Schur, \"Uber die Kongruenz $x^m+y^m\equiv z^m\pmod p$, Jahresber. Dtsch. Math.-Ver. 25 (1916), 114--117.
 \bibitem[SNR]{SNR} A. McKenna, Schur numbers research, repository, with contributions by O. E\c{s}er, commit \texttt{4e93a397}, 21~December 2026. \url{https://github.com/mysticflounder/schur-numbers-research}.

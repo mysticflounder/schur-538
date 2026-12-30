@@ -13,7 +13,7 @@
 | `check.py` | checks the partitions, and the numbers that the text states about them (standard library) |
 | `words.py` | loads the partitions; split pairs, modular sums, dilates, proper prefixes |
 | `landscape.py`, `align.py`, `mirrors.py` | counts over the public word lists; they write the `.json` files (numpy, scipy) |
-| `known.py` | the same counts over all known words, from our databases; it wrote `known.json` |
+| `known.py` | the same counts over all known words, from our database; it wrote `known.json` |
 | `five.py` | the 66 families of proper five-colourings of [160] and their sizes |
 | `common49/` | every proper six-colouring of {1,…,546} differs from each dilate of the common pattern in at least 49 of its 420 fixed positions: the written argument (`PROOF.md`), the tables and `verify.py` (standard library, about 30 s) |
 | `one_split.py` | no completion of the 23 patterns has {182, 364} as its only split pair, and none is free of modular sums about 546 (`cadical`, `drat-trim`) |

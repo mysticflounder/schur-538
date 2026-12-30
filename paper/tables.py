@@ -14,7 +14,7 @@ def grid(c, name):
     digits = "".join(map(str, c[1:]))
     rows = []
     for s in range(0, len(digits), 60):
-        groups = " ".join(digits[s + k:s + k + 10] for k in range(0, 60, 10)).strip()
+        groups = " ".join(digits[s + k:s + k + 10] for k in range(0, 60, 10)).strip().replace(".", r"\free{}")
         rows.append(rf"{s + 1} & \texttt{{\frenchspacing {groups}}}\\")
     return "\\newcommand{\\%s}{\\begin{tabular}{@{}r@{\\hskip 10pt}l@{}}\n%s\n\\end{tabular}}\n" % (
         name, "\n".join(rows))
