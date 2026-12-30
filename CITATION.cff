@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper as below. For the bound S(6) ≥ 545, please cite the preprint of Onur Eşer."
 title: "The sixth Schur number is at least 538. Second version, with the improvements to 545 by Eşer and by Goyal, and the frontier at 546"
-version: 2.0.0
+version: 2.0.1
 authors:
   - family-names: McKenna
     given-names: Adam

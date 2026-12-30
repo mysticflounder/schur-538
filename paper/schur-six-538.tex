@@ -954,7 +954,7 @@ five split pairs. The calculation excludes $7\,871$ sets of split pairs with $43
 
 The repository contains one worked example. The full calculation is in E\c{s}er's fork of the repository, at commit \texttt{164eb8b5}. A review in the repository repeated the
 numerical part and found no disagreement, but the reduction has not been audited in full. In Lean the result is conditional. The theorem
-\lean{Threshold162Closure}{six\_le\_mixedLabels\_of\_schurNumber} derives at least six split pairs from $S(5)\le161$ and two graph certificates, and these are not
+\lean{Threshold162Closure}{six\_le\_mixedLabels\_of\_schurNumber} derives at least six split pairs from $S(5)\le160$ and two graph certificates (the Lean theorem assumes only the weaker bound $S(5)\le161$), and these certificates are not
 proved in Lean. The calculations behind these certificates, and the author's earlier calculation of at least four split pairs without a bound for $S(5)$
 (\repo{research/five-split-strengthening/README.md}{five-split-strengthening}), use E\c{s}er's graph checkers and E\c{s}er's argument that every triangle in one colour contains two split steps. \hyperref[tab:cases]{Table~\ref*{tab:cases}} and \hyperref[fig:frontier]{Figure~\ref*{fig:frontier}} summarize the cases.
 
