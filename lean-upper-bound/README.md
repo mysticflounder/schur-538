@@ -27,9 +27,13 @@ lake exe cache get
 lake build
 ```
 
-The toolchain is in `lean-toolchain` (Lean v4.37.0), and Mathlib is pinned in `lakefile.toml`. With the Mathlib cache, a build takes about two hours of processor time, and one Lean process needs up to 11 GB of memory. The workflow of this repository does not build this package.
+The toolchain is in `lean-toolchain` (Lean v4.37.0), and Mathlib is pinned in `lakefile.toml`. With the Mathlib cache, a build takes about two hours of processor time, and one Lean process needs up to 11 GB of memory.
 
 `UpperBound.lean` checks that no module of the package declares an axiom and that each of its theorems depends only on `propext`, `Classical.choice` and `Quot.sound`. The build fails otherwise.
+
+## Check with Comparator
+
+`Challenge.lean` states S(6) ≤ 1836 with Mathlib alone, and `Solution.lean` proves it from this package. The workflow [`upper-bound.yml`](../.github/workflows/upper-bound.yml) builds the package on a GitHub runner and runs `lake comparator` with [`comparator.json`](comparator.json). It checks that both files state the same theorem, that the proof uses only the three axioms above, and that the kernels of Lean and nanoda accept it.
 
 ## Tools and licence
 

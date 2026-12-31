@@ -1,0 +1,47 @@
+name: Upper bound
+
+# Builds lean-upper-bound/ and runs `lake comparator` of its toolchain on comparator.json:
+# Solution.lean proves the statement of Challenge.lean, with only the permitted axioms, and
+# Lean's kernel and nanoda accept the proof. The comparator builds in a bubblewrap sandbox.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean-upper-bound/**"
+      - ".github/workflows/upper-bound.yml"
+  pull_request:
+    paths:
+      - "lean-upper-bound/**"
+      - ".github/workflows/upper-bound.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comparator:
+    name: Build and run Comparator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the toolchain, fetch the Mathlib cache and build
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean-upper-bound
+      - name: Install bubblewrap for the sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces, which bwrap needs.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run Comparator with the kernels of Lean and nanoda
+        working-directory: lean-upper-bound
+        run: |
+          jq --arg nanoda "$(lean --print-prefix)/bin/nanoda_bin" \
+            '.external_kernels = {nanoda: [$nanoda]}' comparator.json > "$RUNNER_TEMP/comparator.json"
+          cat "$RUNNER_TEMP/comparator.json"
+          lake comparator --config "$RUNNER_TEMP/comparator.json"

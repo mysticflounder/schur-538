@@ -19,3 +19,10 @@ globs = ["ClassicalSchur.+"]
 # The statements, and the check of the axioms of every theorem in the package.
 [[lean_lib]]
 name = "UpperBound"
+
+# The statement of S(6) ≤ 1836 with Mathlib alone, and its proof, for `lake comparator`.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
